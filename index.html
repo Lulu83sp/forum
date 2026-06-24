@@ -1,0 +1,4743 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>French Riviera RP — Forum officiel</title>
+<link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVarsmtN-JiAMo00YvFvbk_V16cYWg04NYavrn9_za_A&s=10" type="image/png">
+<link rel="apple-touch-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVarsmtN-JiAMo00YvFvbk_V16cYWg04NYavrn9_za_A&s=10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght=500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fond-0: #0b0d12;
+    --fond-1: rgba(255, 255, 255, 0.06);
+    --fond-2: rgba(255, 255, 255, 0.08);
+    --surface: rgba(255, 255, 255, 0.10);
+    --surface-haute: rgba(255, 255, 255, 0.14);
+    --liseré: rgba(255, 255, 255, 0.12);
+    --liseré-fort: rgba(255, 255, 255, 0.22);
+
+    --corail: #ff6b4a;
+    --corail-clair: #ff9478;
+    --corail-fonce: #c4452a;
+    --turquoise: #5ac8fa;
+    --turquoise-clair: #99dfff;
+    --jaune-sable: #ffd60a;
+    --ios-bleu: #0a84ff;
+    --ios-violet: #bf5af2;
+
+    --texte-1: rgba(255, 255, 255, 0.95);
+    --texte-2: rgba(255, 255, 255, 0.62);
+    --texte-3: rgba(255, 255, 255, 0.38);
+
+    --vert: #30d158;
+    --rouge: #ff453a;
+
+    --rayon-sm: 12px;
+    --rayon: 20px;
+    --rayon-lg: 28px;
+    --glass-blur: blur(40px) saturate(180%);
+    --liquid-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --liquid-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *{ box-sizing: border-box; }
+
+  body {
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+    background: #0b0d12;
+    color: var(--texte-1);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ---------- LIQUID GLASS — FOND ANIMÉ ---------- */
+  .liquid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    will-change: transform;
+    transition: transform 0.1s linear;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(10, 132, 255, 0.28) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 50% at 90% 10%, rgba(191, 90, 242, 0.22) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(255, 107, 74, 0.18) 0%, transparent 55%),
+      linear-gradient(165deg, #0b0d12 0%, #12141c 45%, #0a0c10 100%);
+  }
+  .liquid-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    will-change: transform;
+    transition: transform 0.6s var(--liquid-spring);
+  }
+  .liquid-blob-1 {
+    width: 520px; height: 520px;
+    top: -8%; left: -6%;
+    background: radial-gradient(circle, rgba(10, 132, 255, 0.55) 0%, transparent 70%);
+    animation: liquidFloat1 18s ease-in-out infinite, liquidMorph 12s ease-in-out infinite;
+  }
+  .liquid-blob-2 {
+    width: 440px; height: 440px;
+    top: 35%; right: -10%;
+    background: radial-gradient(circle, rgba(191, 90, 242, 0.5) 0%, transparent 70%);
+    animation: liquidFloat2 22s ease-in-out infinite, liquidMorph 14s ease-in-out infinite reverse;
+  }
+  .liquid-blob-3 {
+    width: 380px; height: 380px;
+    bottom: -5%; left: 25%;
+    background: radial-gradient(circle, rgba(255, 107, 74, 0.45) 0%, transparent 70%);
+    animation: liquidFloat3 20s ease-in-out infinite, liquidMorph 16s ease-in-out infinite;
+  }
+  .liquid-blob-4 {
+    width: 300px; height: 300px;
+    top: 55%; left: 45%;
+    background: radial-gradient(circle, rgba(90, 200, 250, 0.35) 0%, transparent 70%);
+    animation: liquidFloat4 25s ease-in-out infinite, liquidMorph 18s ease-in-out infinite reverse;
+  }
+  @keyframes liquidFloat1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(60px, 40px) scale(1.08); }
+    66% { transform: translate(-30px, 70px) scale(0.95); }
+  }
+  @keyframes liquidFloat2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    40% { transform: translate(-70px, 50px) scale(1.1); }
+    70% { transform: translate(40px, -60px) scale(0.92); }
+  }
+  @keyframes liquidFloat3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(50px, -45px) scale(1.06); }
+  }
+  @keyframes liquidFloat4 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    30% { transform: translate(-55px, -35px) scale(1.12); }
+    60% { transform: translate(35px, 55px) scale(0.9); }
+  }
+  @keyframes liquidMorph {
+    0%, 100% { border-radius: 50% 45% 55% 50%; }
+    25% { border-radius: 45% 55% 50% 45%; }
+    50% { border-radius: 55% 50% 45% 55%; }
+    75% { border-radius: 50% 55% 55% 45%; }
+  }
+  @keyframes glassShimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes liquidBorder {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  @keyframes liquidEntrance {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+
+  .glass-surface {
+    position: relative;
+    isolation: isolate;
+  }
+  .glass-surface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      500px circle at var(--glass-x, 50%) var(--glass-y, 50%),
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.04) 25%,
+      transparent 50%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    z-index: 1;
+  }
+  .glass-surface:hover::after { opacity: 1; }
+  .glass-surface > * { position: relative; z-index: 2; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .liquid-blob { animation: none !important; transition: none !important; }
+    .view.active { animation: apparition 0.2s ease !important; }
+    .glass-surface::after { display: none; }
+  }
+
+  h1,h2,h3,h4 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    color: var(--texte-1);
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  a{ color: var(--turquoise-clair); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+
+  ::selection{ background: var(--corail); color: #1a0e09; }
+
+  ::-webkit-scrollbar{ width:10px; height:10px; }
+  ::-webkit-scrollbar-track{ background: var(--fond-0); }
+  ::-webkit-scrollbar-thumb{ background: var(--surface-haute); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover{ background: var(--liseré-fort); }
+
+  /* ---------- STRUCTURE GENERALE ---------- */
+  .app {
+    display:grid;
+    grid-template-columns: 248px 1fr;
+    min-height:100vh;
+    max-width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 24px 16px;
+    display:flex;
+    flex-direction:column;
+    gap: 28px;
+    position: sticky;
+    top:0;
+    height:100vh;
+    overflow-y: auto;
+    box-shadow: inset -1px 0 0 rgba(255,255,255,0.06), 8px 0 32px rgba(0, 0, 0, 0.25);
+    transition: box-shadow 0.4s var(--liquid-spring), border-color 0.4s ease;
+  }
+  .sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 1px; height: 100%;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.35) 30%, rgba(255,255,255,0.35) 70%, transparent);
+    animation: liquidBorder 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .brand{ display:flex; align-items:center; gap:11px; padding: 0 8px; }
+  .brand-mark {
+    width:38px; height:38px;
+    border-radius: 10px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  .brand-mark .brand-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    display: block;
+  }
+  .brand-text h1{ font-size: 16px; line-height:1.25; }
+  .brand-text p{ margin:1px 0 0; font-size:11px; color: var(--texte-3); letter-spacing: 0.4px; }
+
+  .nav-inner{ display:flex; flex-direction:column; gap:2px; flex:1; }
+  .nav-link {
+    display:flex; align-items:center; gap:11px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--texte-2);
+    border-radius: var(--rayon-sm);
+    cursor:pointer;
+    background:none; border:none;
+    font-family: inherit;
+    text-align:left;
+    transition: background 0.25s var(--liquid-spring), color 0.2s, transform 0.25s var(--liquid-spring);
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-link .point {
+    width:6px; height:6px; border-radius:50%;
+    background: var(--texte-3);
+    flex-shrink:0;
+    transition: background 0.12s, transform 0.12s;
+  }
+  .nav-link:hover{ color: var(--texte-1); background: var(--surface); text-decoration:none; transform: translateX(3px); }
+  .nav-link.active{
+    color: var(--texte-1);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 4px 16px rgba(0,0,0,0.15);
+  }
+  .nav-link.active .point{ background: var(--corail); transform: scale(1.3); box-shadow: 0 0 8px rgba(255,107,74,0.6); }
+
+  .btn-discord-sidebar{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    margin: 4px 8px 14px;
+    padding: 11px 14px;
+    background: #5865F2;
+    color: #fff;
+    border-radius: var(--rayon-sm);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-discord-sidebar:hover{ background: #4752c4; }
+  .btn-discord-sidebar:active{ transform: scale(0.98); }
+  .sidebar-pied{ font-size:11px; color: var(--texte-3); padding: 0 8px; }
+
+  /* ---------- GAMEMONITORING (widget statut + vote) ---------- */
+  .bloc-gamemonitoring{
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+    text-align:center;
+  }
+  .btn-vote-serveur{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background: linear-gradient(135deg, var(--corail), #ff8a5c);
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:13.5px;
+    padding: 10px 22px;
+    border-radius: 99px;
+    transition: transform 0.12s, box-shadow 0.15s;
+    box-shadow: 0 2px 12px rgba(255,107,74,0.25);
+  }
+  .btn-vote-serveur:hover{ transform: translateY(-1px); box-shadow: 0 4px 16px rgba(255,107,74,0.35); }
+  .btn-vote-serveur:active{ transform: translateY(0); }
+
+  /* ---------- TOPBAR ---------- */
+  .topbar {
+    display:flex; align-items:center; justify-content:flex-end;
+    gap:12px;
+    padding: 18px 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    position: sticky; top:0; z-index:10;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 32px 90px;
+    width:100%;
+  }
+
+  .view{ display:none; }
+  .view.active{ display:block; animation: liquidEntrance 0.55s var(--liquid-spring) forwards; }
+  @keyframes apparition{ from{ opacity:0; transform: translateY(4px); } to{ opacity:1; transform:none; } }
+
+  /* ---------- COMPOSANTS ---------- */
+  .card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--rayon);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255,255,255,0.12);
+    transition: transform 0.4s var(--liquid-spring), box-shadow 0.4s ease, border-color 0.3s ease;
+  }
+  .card:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.18), 0 0 0 1px rgba(255,255,255,0.06);
+  }
+  .card-pad{ padding: 22px 24px; }
+
+  .section-title {
+    display:flex; align-items:center; gap:12px;
+    margin-bottom: 20px;
+  }
+  .section-title h2{ font-size: 21px; }
+  .section-title .liseret{
+    flex:1; height:1px; background: var(--liseré);
+  }
+
+  .btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    padding: 9px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    color: var(--texte-1);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  .btn:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+  .btn:hover{
+    background: rgba(0, 0, 0, 0.8);
+    border-color: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+  .btn:active{ transform: translateY(0) scale(0.98); }
+  .btn-plein{
+    background: linear-gradient(135deg, var(--corail), var(--corail-clair));
+    color: #fff;
+    border-color: transparent;
+    font-weight:600;
+    box-shadow: 0 4px 20px rgba(255,107,74,0.3);
+  }
+  .btn-plein:hover{
+    background: linear-gradient(135deg, var(--corail-clair), var(--corail));
+    box-shadow: 0 8px 32px rgba(255,107,74,0.4);
+  }
+  .btn-discret {
+    border-color: transparent;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--texte-2);
+    backdrop-filter: blur(10px);
+  }
+  .btn-discret:hover{
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--texte-1);
+    border-color: rgba(255,255,255,0.1);
+  }
+  .btn-danger{
+    border-color: var(--rouge);
+    color: var(--rouge);
+    background: rgba(241,103,90,0.1);
+    backdrop-filter: blur(10px);
+  }
+  .btn-danger:hover{
+    background: var(--rouge);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(241,103,90,0.4);
+  }
+  .btn-petit{ padding: 6px 13px; font-size: 12.5px; border-radius:7px; }
+
+  input, textarea, select {
+    width:100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    color: var(--texte-1);
+    padding: 10px 18px;
+    font-size: 14px;
+    font-family: inherit;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.12s, box-shadow 0.12s;
+  }
+  textarea { border-radius: var(--rayon) !important; }
+  input::placeholder, textarea::placeholder{ color: var(--texte-3); }
+  input:focus, textarea:focus, select:focus{
+    outline: none;
+    border-color: var(--turquoise);
+    box-shadow: 0 0 0 3px rgba(45,212,191,0.14);
+  }
+  textarea{ resize: vertical; min-height: 90px; }
+  label{ display:block; font-size: 12.5px; color: var(--texte-2); margin-bottom: 6px; font-weight:500; }
+  .champ{ margin-bottom: 14px; }
+
+  .rester-connecte-zone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 16px 0;
+    cursor: pointer;
+    user-select: none;
+    font-size: 13px;
+    color: var(--texte-2);
+  }
+  .rester-connecte-zone input {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--corail);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    vertical-align: middle;
+  }
+  .badge img {
+    width: 13px;
+    height: 13px;
+    object-fit: contain;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .badge-or{ background: rgba(255,107,74,0.14); color: var(--corail-clair); }
+  .badge-bleu{ background: rgba(45,212,191,0.14); color: var(--turquoise-clair); }
+  .badge-vert{ background: rgba(52,211,153,0.14); color: var(--vert); }
+  .badge-rouge{ background: rgba(241,103,90,0.14); color: var(--rouge); }
+  .badge-gris{ background: rgba(255,255,255,0.06); color: var(--texte-2); }
+  .badge-modérateur{ background: rgba(45,212,191,0.15); color: var(--turquoise); }
+  .badge-test-moderateur{ background: rgba(45,212,191,0.10); color: var(--turquoise-clair); border: 1px dashed var(--turquoise); }
+  .badge-administrateur{ background: rgba(255,107,74,0.15); color: var(--corail-clair); }
+  .badge-test-admin{ background: rgba(255,107,74,0.10); color: var(--corail); border: 1px dashed var(--corail); }
+  .badge-support{ background: rgba(52,211,153,0.15); color: var(--vert); }
+  .badge-test-support{ background: rgba(52,211,153,0.10); color: var(--vert); border: 1px dashed var(--vert); }
+  .badge-gerant{ background: linear-gradient(135deg, #8b5cf6, #a78bfa); color: #fff; box-shadow: 0 2px 10px rgba(139,92,246,0.3); }
+  .badge-co-fondateur{ background: linear-gradient(135deg, #ff6b4a, #f59e0b); color: #fff; box-shadow: 0 2px 10px rgba(255,107,74,0.25); }
+  .badge-fondateur{ background: linear-gradient(135deg, #ff6b4a, #ffaa00); color: #fff; box-shadow: 0 2px 10px rgba(255,107,74,0.3); }
+
+  .liste-vide {
+    text-align:center;
+    padding: 48px 20px;
+    color: var(--texte-3);
+    font-size: 14px;
+  }
+
+  /* ---------- ACCUEIL ---------- */
+  .hero {
+    padding: 6px 0 32px;
+    border-bottom: 1px solid var(--liseré);
+    margin-bottom: 32px;
+  }
+  .hero .eyebrow {
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12px; font-weight:600; color: var(--corail-clair);
+    letter-spacing:0.4px; text-transform:uppercase; margin-bottom:12px;
+  }
+  .hero .eyebrow::before{ content:""; width:6px; height:6px; border-radius:50%; background: var(--corail); }
+  .hero h2{ font-size: 34px; margin-bottom: 12px; max-width: 600px; }
+  .hero p{ color: var(--texte-2); max-width: 520px; font-size: 15px; }
+
+  .stats-grille {
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 0 0 36px;
+  }
+  .stat {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--rayon);
+    padding: 18px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+    transition: transform 0.35s var(--liquid-spring), box-shadow 0.35s ease;
+  }
+  .stat:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  .stat .nombre{ font-family:'Space Grotesk', sans-serif; font-size: 28px; font-weight:700; color: var(--texte-1); }
+  .stat .label{ font-size: 12px; color: var(--texte-3); margin-top:3px; }
+
+  .grille-sections {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .tuile-section {
+    padding: 20px;
+    cursor:pointer;
+    transition: transform 0.4s var(--liquid-spring), border-color 0.3s, background 0.3s, box-shadow 0.4s ease;
+  }
+  .tuile-section:hover{
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--liseré-fort);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  .tuile-section .icone {
+    width:36px; height:36px; border-radius:9px;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 17px; margin-bottom: 12px;
+    background: var(--surface-haute);
+  }
+  .tuile-section h3{ font-size: 15px; margin-bottom: 4px; }
+  .tuile-section p{ font-size: 13px; color: var(--texte-2); margin:0; }
+
+  /* ---------- FIL / POSTS ---------- */
+  .fil-post {
+    border-bottom: 1px solid var(--liseré);
+    padding: 18px 0;
+  }
+  .fil-post:last-child{ border-bottom:none; }
+  .post-entete {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .avatar {
+    width:30px; height:30px; border-radius:9px;
+    background: linear-gradient(135deg, var(--turquoise), #1a8f7f);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:700; color:#06251f;
+    flex-shrink:0;
+  }
+  .post-auteur{ font-weight:600; color: var(--texte-1); font-size:14px; }
+  .post-date{ font-size:12px; color: var(--texte-3); }
+  .post-titre{ font-size: 16px; color: var(--texte-1); margin: 2px 0 6px; font-family:'Space Grotesk', sans-serif; }
+  .post-corps{ font-size: 14px; color: var(--texte-2); white-space: pre-wrap; }
+  .post-pied{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; align-items:center; }
+
+  /* ---------- RÉACTIONS ---------- */
+  .reactions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    align-items: center;
+  }
+  .reaction-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.12s, border-color 0.12s;
+    backdrop-filter: blur(12px);
+  }
+  .reaction-pill:hover { transform: scale(1.05); background: rgba(255,255,255,0.14); }
+  .reaction-pill.actif {
+    border-color: rgba(90, 200, 250, 0.55);
+    background: rgba(10, 132, 255, 0.18);
+  }
+  .reaction-pill .count { font-size: 11px; color: var(--texte-2); font-weight: 600; }
+  .reactions-add {
+    display: inline-flex;
+    gap: 4px;
+    opacity: 0.75;
+  }
+  .reactions-add button {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.06);
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.12s, background 0.12s;
+  }
+  .reactions-add button:hover { transform: scale(1.1); background: rgba(255,255,255,0.14); }
+
+  /* ---------- EN LIGNE / NOTIFICATIONS ---------- */
+  .panel-en-ligne {
+    padding: 14px;
+    border-radius: var(--rayon);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(24px) saturate(160%);
+  }
+  .panel-en-ligne h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--texte-3);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .panel-en-ligne h4 .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--vert);
+    box-shadow: 0 0 10px rgba(48,209,88,0.6);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:0.5; } }
+  .liste-en-ligne {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+  .membre-en-ligne {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    background: rgba(255,255,255,0.04);
+  }
+  .mention-highlight {
+    color: var(--ios-bleu);
+    font-weight: 600;
+    background: rgba(10,132,255,0.15);
+  }
+  
+  /* Autocomplétion */
+  .autocomplete-suggestions {
+    position: absolute;
+    background: rgba(20, 22, 30, 0.98);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--liseré);
+    border-radius: var(--rayon-sm);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 10000;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .autocomplete-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+    font-size: 14px;
+  }
+  .autocomplete-item:hover {
+    background: rgba(255,255,255,0.1);
+  }
+  .autocomplete-item.selected {
+    background: rgba(90,200,250,0.2);
+  }
+  .puce-en-ligne {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--vert);
+    box-shadow: 0 0 8px rgba(48,209,88,0.6);
+    flex-shrink: 0;
+  }
+  .puce-hors-ligne {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    flex-shrink: 0;
+  }
+  .msg-conversation-nom-ligne {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 3px;
+    color: var(--texte-1);
+  }
+  .msg-conversation-nom-ligne span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .btn-notifications {
+    position: relative;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(16px);
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s, background 0.12s;
+  }
+  .btn-notifications:hover { transform: scale(1.05); background: rgba(255,255,255,0.14); }
+  .panneau-notifications {
+    position: fixed;
+    top: 72px;
+    right: 24px;
+    width: min(360px, calc(100vw - 32px));
+    max-height: 420px;
+    overflow-y: auto;
+    background: rgba(30, 32, 40, 0.72);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--rayon-lg);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    z-index: 100;
+    display: none;
+    padding: 8px;
+  }
+  .panneau-notifications.ouvert { display: block; animation: apparition 0.2s ease; }
+  .notif-item {
+    padding: 12px 14px;
+    border-radius: 14px;
+    margin-bottom: 4px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid transparent;
+    font-size: 13px;
+  }
+  .notif-item.non-lu {
+    border-color: rgba(10,132,255,0.35);
+    background: rgba(10,132,255,0.10);
+  }
+  .notif-item .notif-meta { font-size: 11px; color: var(--texte-3); margin-top: 4px; }
+  .chat-staff-msg {
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-radius: var(--rayon-sm);
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: liquidEntrance 0.4s var(--liquid-spring) forwards;
+  }
+  .chat-staff-msg:last-child { margin-bottom: 0; }
+  .commandes-staff-bloc {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--liseré);
+  }
+  .commandes-staff-bloc h4 {
+    font-size: 15px;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .commande-boutique-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-radius: var(--rayon-sm);
+    background: rgba(255, 214, 10, 0.08);
+    border: 1px solid rgba(255, 214, 10, 0.22);
+    animation: liquidEntrance 0.45s var(--liquid-spring) forwards;
+  }
+  .commande-boutique-card .info-pack { flex: 1; min-width: 180px; }
+  .commande-boutique-card .info-pack strong { color: var(--jaune-sable); }
+  .commande-boutique-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .toast-notif {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    padding: 14px 20px;
+    border-radius: var(--rayon-sm);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    color: var(--texte-1);
+    font-size: 14px;
+    font-weight: 500;
+    animation: slideInToast 0.45s var(--liquid-spring), pulse-badge 2s ease-in-out 0.5s 2;
+    pointer-events: none;
+  }
+  @keyframes slideInToast {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: none; }
+  }
+  .duree-vip-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(255,214,10,0.15);
+    color: var(--jaune-sable);
+    border: 1px solid rgba(255,214,10,0.25);
+  }
+
+  /* ---------- STATUT SERVEUR ---------- */
+  .carte-statut-mini {
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 22px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .carte-statut-mini:hover{ border-color: var(--liseré-fort); background: var(--surface-haute); }
+  .statut-puce {
+    width:10px; height:10px; border-radius:50%;
+    flex-shrink:0;
+    box-shadow: 0 0 0 3px transparent;
+  }
+  .statut-puce.en-ligne{ background: var(--vert); box-shadow: 0 0 0 3px rgba(52,211,153,0.18); }
+  .statut-puce.hors-ligne{ background: var(--rouge); box-shadow: 0 0 0 3px rgba(241,103,90,0.18); }
+  .statut-entete-mini { display:flex; align-items:center; gap:12px; }
+  .statut-entete-mini .titre-mini{ font-size:14px; font-weight:600; }
+  .statut-entete-mini .sous-mini{ font-size:12px; color:var(--texte-3); margin-top:2px; }
+
+  .statut-grille {
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 18px 0 24px;
+  }
+  .statut-bloc {
+    background: var(--fond-1);
+    border: 1px solid var(--liseré);
+    border-radius: var(--rayon-sm);
+    padding: 14px 16px;
+  }
+  .statut-bloc .nombre{ font-family:'Space Grotesk', sans-serif; font-size: 22px; font-weight:700; }
+  .statut-bloc .label{ font-size: 11.5px; color: var(--texte-3); margin-top:2px; }
+
+  .ip-copiable {
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--fond-1);
+    border: 1px solid var(--liseré-fort);
+    border-radius: 99px;
+    padding: 7px 14px;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .ip-copiable:hover{ border-color: var(--turquoise); background: var(--surface-haute); }
+
+  .liste-joueurs-connectes {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ligne-joueur {
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 9px 14px;
+    background: var(--fond-1);
+    border: 1px solid var(--liseré);
+    border-radius: var(--rayon-sm);
+    font-size: 13.5px;
+  }
+  .ligne-joueur .score{ color: var(--texte-3); font-size:12px; }
+
+  /* ---------- BOUTIQUE VIP & POINTS ---------- */
+  .solde-points {
+    display:inline-flex; align-items:center; gap:7px;
+    border:1px solid rgba(245,200,76,0.28);
+    background: rgba(245,200,76,0.10);
+    color: var(--jaune-sable);
+    border-radius:99px;
+    padding: 5px 11px;
+    font-size:12px;
+    font-weight:700;
+  }
+  .grille-boutique {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:14px;
+  }
+  .pack-vip {
+    padding: 20px;
+    display:flex;
+    flex-direction:column;
+    gap: 13px;
+    min-height: 100%;
+  }
+  .pack-vip.entete-ultra{ border-color: rgba(126,232,219,0.34); box-shadow: 0 0 0 1px rgba(45,212,191,0.10) inset; }
+  .pack-vip-top{ display:flex; align-items:center; gap:10px; }
+  .pack-vip-logo{ width:38px; height:38px; object-fit:contain; flex-shrink:0; }
+  .pack-vip h3{ font-size:17px; }
+  .prix-pack{ font-family:'Space Grotesk', sans-serif; font-size:22px; font-weight:700; color: var(--jaune-sable); }
+  .avantages-pack{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px; color:var(--texte-2); font-size:13px; }
+  .avantages-pack li::before{ content:"+"; color:var(--turquoise); font-weight:700; margin-right:7px; }
+  .pseudo-vip {
+    font-weight:800;
+    background: linear-gradient(90deg, #ff6b4a, #f5c84c, #2dd4bf, #7c8cff, #ff6b4a);
+    background-size: 260% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation: pseudoArcenciel 4s linear infinite;
+  }
+  @keyframes pseudoArcenciel{ to{ background-position:260% 0; } }
+
+  /* ---------- TICKETS / FIL DE DISCUSSION ---------- */
+  .fil-reponses-ticket {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--liseré);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .reponse-ticket {
+    display:flex; gap:10px; align-items:flex-start;
+    background: var(--fond-1);
+    border-radius: var(--rayon-sm);
+    padding: 10px 12px;
+  }
+  .reponse-ticket.de-staff{ border-left: 3px solid var(--corail); }
+  .reponse-ticket.de-membre{ border-left: 3px solid var(--turquoise); }
+  .reponse-ticket .avatar{ width:24px; height:24px; font-size:10px; }
+  .reponse-corps{ flex:1; }
+  .reponse-entete{ display:flex; align-items:center; gap:8px; margin-bottom:3px; flex-wrap:wrap; }
+  .reponse-entete .auteur{ font-weight:600; font-size:13px; }
+  .reponse-entete .date{ font-size:11px; color: var(--texte-3); }
+  .reponse-texte{ font-size:13.5px; color: var(--texte-2); white-space:pre-wrap; }
+  .zone-repondre-ticket {
+    margin-top: 12px;
+    display:flex; gap:8px; align-items:flex-end;
+  }
+  .zone-repondre-ticket textarea{ min-height: 44px; flex:1; }
+
+  /* ---------- GESTION DES ROLES ---------- */
+  .liste-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .ligne-role {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--fond-1);
+    border: 1px solid var(--liseré);
+    border-radius: var(--rayon-sm);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ligne-role .info-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ligne-role select {
+    width: auto;
+    padding: 6px 12px;
+  }
+
+  /* ---------- CONNEXION / MODALES ---------- */
+  .voile {
+    position: fixed; inset:0;
+    background: rgba(5,6,9,0.78);
+    backdrop-filter: blur(3px);
+    display:none;
+    align-items:center; justify-content:center;
+    z-index: 50;
+    padding: 20px;
+  }
+  .voile.actif{ display:flex; }
+  .modale {
+    width: 100%; max-width: 400px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--rayon-lg);
+    padding: 28px 28px 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.15);
+    animation: liquidEntrance 0.5s var(--liquid-spring) forwards;
+  }
+  .modale h3{ font-size:20px; margin-bottom:4px; }
+  .modale .sous-titre{ font-size:13px; color: var(--texte-2); margin-bottom:20px; }
+  .modale-pied { display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+  .erreur-msg{ color: var(--rouge); font-size:13px; margin-top:8px; min-height:18px; }
+
+  .session-pill {
+    display:flex; align-items:center; gap:9px;
+    background: var(--surface);
+    border: 1px solid var(--liseré);
+    border-radius: 99px;
+    padding: 5px 14px 5px 6px;
+    font-size:13px;
+  }
+
+  /* ---------- TABLEAU BANNIS ---------- */
+  table{ width:100%; border-collapse: collapse; font-size:13.5px; }
+  th{ text-align:left; color: var(--texte-3); font-weight:600; padding: 8px 10px; border-bottom: 1px solid var(--liseré); font-size:11.5px; text-transform:uppercase; letter-spacing:0.4px; }
+  td{ padding: 12px 10px; border-bottom: 1px solid var(--liseré); color: var(--texte-1); }
+  tr:last-child td{ border-bottom:none; }
+
+  /* ---------- FICHES FACTIONS ---------- */
+  .grille-factions{ display:grid; grid-template-columns: repeat(2,1fr); gap:14px; }
+  .fiche-faction{ padding: 20px; }
+  .fiche-entete{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; gap:10px; }
+  .fiche-entete h3{ font-size:17px; }
+
+  footer {
+    text-align:center;
+    padding: 30px 20px 40px;
+    color: var(--texte-3);
+    font-size: 12.5px;
+  }
+  footer .or{ color: var(--corail-clair); }
+
+  .deux-colonnes{ display:grid; grid-template-columns: 1fr 280px; gap: 18px; align-items:start; }
+
+  /* ---------- RESPONSIVE TABLETTE ---------- */
+  @media (max-width: 1200px) and (min-width: 901px) {
+    .app {
+      grid-template-columns: 220px 1fr;
+    }
+    .sidebar {
+      padding: 20px 12px;
+      gap: 20px;
+    }
+    main {
+      max-width: 100%;
+      padding: 28px 24px 80px;
+    }
+    .topbar {
+      padding: 16px 24px;
+    }
+    .stats-grille {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .grille-sections {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- RESPONSIVE MOBILE ---------- */
+  @media (max-width: 900px){
+    .app {
+      grid-template-columns: 1fr !important;
+      display: block;
+    }
+    .sidebar {
+      position: sticky !important;
+      top: 0 !important;
+      height: auto !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      padding: 14px 16px !important;
+      border-right: none !important;
+      border-bottom: 1px solid var(--liseré) !important;
+      z-index: 100 !important;
+      gap: 12px !important;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      overflow-y: visible !important;
+    }
+    .brand {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+    }
+    .brand .brand-text { display: block !important; }
+    .nav-inner {
+      flex-direction: row !important;
+      gap: 8px !important;
+      overflow-x: auto !important;
+      white-space: nowrap !important;
+      padding-bottom: 6px !important;
+      display: flex !important;
+      width: 100% !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nav-inner::-webkit-scrollbar { display: none !important; }
+    .nav-link {
+      padding: 8px 14px !important;
+      font-size: 13px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      flex-shrink: 0 !important;
+    }
+    .nav-link span:last-child { display: inline-block !important; }
+    .nav-link .point { display: none !important; }
+    .sidebar-pied { display: none !important; }
+    .topbar {
+      position: relative !important;
+      padding: 12px 16px !important;
+      background: var(--fond-1) !important;
+      backdrop-filter: none !important;
+      justify-content: flex-start !important;
+      border-bottom: 1px solid var(--liseré);
+      flex-wrap: wrap;
+    }
+    main {
+      padding: 20px 16px 80px !important;
+      max-width: 100% !important;
+    }
+    .stats-grille {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 10px !important;
+    }
+    .grille-sections { grid-template-columns: 1fr !important; }
+    .grille-boutique { grid-template-columns: 1fr !important; }
+    .grille-factions { grid-template-columns: 1fr !important; }
+    .deux-colonnes { grid-template-columns: 1fr !important; }
+    .session-pill {
+      font-size: 12px !important;
+      padding: 4px 12px 4px 4px !important;
+    }
+    .btn-messagerie {
+      width: 36px !important;
+      height: 36px !important;
+      font-size: 18px !important;
+    }
+  }
+
+  /* ---------- RESPONSIVE PETIT MOBILE ---------- */
+  @media (max-width: 480px) {
+    .topbar {
+      gap: 8px !important;
+    }
+    .stats-grille {
+      grid-template-columns: 1fr !important;
+    }
+    .card-pad {
+      padding: 16px 18px !important;
+    }
+    main {
+      padding: 16px 12px 70px !important;
+    }
+    .section-title h2 {
+      font-size: 18px !important;
+    }
+    .btn-messagerie .badge-notif {
+      font-size: 9px !important;
+      padding: 2px 5px !important;
+      min-width: 16px !important;
+    }
+  }
+  /* ---------- PANNEAU MESSAGERIE ---------- */
+  .panneau-messagerie {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 420px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: -8px 0 40px rgba(0,0,0,0.35);
+    transition: right 0.4s var(--liquid-spring);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+  }
+  .panneau-messagerie.ouvert {
+    right: 0;
+  }
+  .msg-entete {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--liseré);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(255,107,74,0.05), rgba(45,212,191,0.05));
+  }
+  .msg-entete h3 {
+    font-size: 18px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .msg-liste-conversations {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .msg-conversation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--rayon);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 6px;
+    border: 1px solid transparent;
+  }
+  .msg-conversation:hover {
+    background: var(--surface);
+    border-color: var(--liseré);
+    transform: translateX(-2px);
+  }
+  .msg-conversation.active {
+    background: var(--surface-haute);
+    border-color: var(--corail);
+  }
+  .msg-conversation.non-lu {
+    background: rgba(255,107,74,0.08);
+  }
+  .msg-conversation-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .msg-conversation-nom {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 3px;
+    color: var(--texte-1);
+  }
+  .msg-conversation-apercu {
+    font-size: 12px;
+    color: var(--texte-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .msg-conversation.non-lu .msg-conversation-nom {
+    color: var(--corail-clair);
+  }
+  .msg-badge-non-lu {
+    background: linear-gradient(135deg, var(--corail), var(--corail-clair));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 99px;
+    min-width: 22px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(255,107,74,0.4);
+    animation: pulse-badge 2s ease-in-out infinite;
+  }
+  @keyframes pulse-badge {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  .msg-zone-discussion {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 420px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: -8px 0 40px rgba(0,0,0,0.35);
+    transition: right 0.4s var(--liquid-spring);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+  }
+  .msg-zone-discussion.ouvert {
+    right: 0;
+  }
+  .msg-discussion-entete {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--liseré);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, rgba(255,107,74,0.05), rgba(45,212,191,0.05));
+  }
+  .msg-discussion-entete h4 {
+    flex: 1;
+    font-size: 16px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .msg-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--fond-0);
+  }
+  .msg-message {
+    display: flex;
+    gap: 10px;
+    max-width: 80%;
+    animation: liquidEntrance 0.35s var(--liquid-spring) forwards;
+  }
+  .msg-message.msg-nouveau {
+    animation: nouveauMessage 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .msg-message.moi {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+  }
+  .msg-message-contenu {
+    background: var(--surface);
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    word-wrap: break-word;
+    position: relative;
+  }
+  .msg-message.moi .msg-message-contenu {
+    background: linear-gradient(135deg, var(--corail), var(--corail-clair));
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+  .msg-message:not(.moi) .msg-message-contenu {
+    border-bottom-left-radius: 4px;
+  }
+  .msg-message-heure {
+    font-size: 10px;
+    color: var(--texte-3);
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .msg-message.moi .msg-message-heure {
+    justify-content: flex-end;
+    color: rgba(255,255,255,0.7);
+  }
+  .msg-statut-lu {
+    font-size: 10px;
+    color: var(--turquoise);
+  }
+  .msg-formulaire {
+    padding: 16px;
+    border-top: 1px solid var(--liseré);
+    display: flex;
+    gap: 10px;
+    background: var(--fond-1);
+  }
+  .msg-formulaire input {
+    flex: 1;
+    border-radius: 24px;
+    padding: 12px 20px;
+    background: var(--fond-0);
+    border: 1px solid var(--liseré);
+    transition: all 0.2s;
+  }
+  .msg-formulaire input:focus {
+    background: var(--fond-1);
+    border-color: var(--turquoise);
+    box-shadow: 0 0 0 3px rgba(45,212,191,0.1);
+  }
+  .msg-formulaire button {
+    padding: 12px 24px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--corail), var(--corail-clair));
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .msg-formulaire button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255,107,74,0.4);
+  }
+  .btn-messagerie {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--liseré);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 20px;
+  }
+  .btn-messagerie:hover {
+    background: var(--surface-haute);
+    border-color: var(--liseré-fort);
+    transform: scale(1.05);
+  }
+  .btn-messagerie.has-notification {
+    animation: shake 0.5s ease-in-out;
+  }
+  .btn-notifications.has-notification {
+    animation: shake 0.5s ease-in-out;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px) rotate(-5deg); }
+    75% { transform: translateX(4px) rotate(5deg); }
+  }
+  .btn-messagerie .badge-notif {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: linear-gradient(135deg, var(--corail), var(--rouge));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 99px;
+    min-width: 20px;
+    text-align: center;
+    border: 2px solid var(--fond-0);
+    box-shadow: 0 2px 8px rgba(255,107,74,0.5);
+    animation: pop-in 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55), pulse-badge 2s ease-in-out infinite 0.3s;
+  }
+  @keyframes pop-in {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  .msg-nouveau {
+    animation: nouveauMessage 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  @keyframes nouveauMessage {
+    0% {
+      transform: scale(0.8) translateY(20px);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.05) translateY(-5px);
+    }
+    100% {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+  }
+  @media (max-width: 900px) {
+    .panneau-messagerie,
+    .msg-zone-discussion {
+      width: 100%;
+      right: -100%;
+    }
+    .panneau-messagerie.ouvert,
+    .msg-zone-discussion.ouvert {
+      right: 0;
+    }
+  }
+
+  /* ---------- RÈGLEMENT TABS ---------- */
+  .reglement-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--liseré);
+  }
+  .reglement-tab {
+    padding: 10px 16px;
+    border-radius: var(--rayon-sm);
+    border: 1px solid var(--liseré);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--texte-2);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+  .reglement-tab:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--texte-1);
+    border-color: var(--liseré-fort);
+  }
+  .reglement-tab.active {
+    background: rgba(90, 200, 250, 0.15);
+    color: var(--turquoise);
+    border-color: var(--turquoise);
+  }
+  .reglement-content {
+    display: none;
+    animation: apparition 0.3s ease;
+  }
+  .reglement-content.active {
+    display: block;
+  }
+
+  /* ---------- RÈGLEMENT ACCEPTATION MODAL ---------- */
+  .reglement-accept-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(20px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .reglement-accept-modal.hidden {
+    display: none;
+  }
+  .reglement-accept-content {
+    background: rgba(20, 22, 30, 0.95);
+    border: 1px solid var(--liseré-fort);
+    border-radius: var(--rayon-lg);
+    max-width: 700px;
+    width: 100%;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+  }
+  .reglement-accept-header {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--liseré);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .reglement-accept-header h2 {
+    font-size: 22px;
+    margin: 0;
+    color: var(--turquoise);
+  }
+  .reglement-accept-body {
+    padding: 24px 28px;
+    overflow-y: auto;
+    flex: 1;
+    color: var(--texte-1);
+    line-height: 1.7;
+  }
+  .reglement-accept-body h3 {
+    color: var(--turquoise);
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+  .reglement-accept-body p {
+    margin-bottom: 12px;
+    color: var(--texte-2);
+  }
+  .reglement-accept-footer {
+    padding: 20px 28px;
+    border-top: 1px solid var(--liseré);
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+  .reglement-accept-footer .btn {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+  .site-blocked {
+    position: fixed;
+    inset: 0;
+    background: var(--fond-0);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--texte-3);
+    font-size: 18px;
+  }
+  .site-blocked.hidden {
+    display: none;
+  }
+</style>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+
+<div class="site-blocked hidden" id="site-blocked">
+  <div>Veuillez accepter le règlement pour accéder au site</div>
+</div>
+
+<div class="reglement-accept-modal hidden" id="reglement-accept-modal">
+  <div class="reglement-accept-content">
+    <div class="reglement-accept-header">
+      <h2>📜 Règlement du serveur</h2>
+    </div>
+    <div class="reglement-accept-body">
+      <h3>Préambule</h3>
+      <p>En jouant sur le serveur officiel de Nova-Life : Amboise, vous acceptez le règlement suivant et vous engagez à le respecter en toutes circonstances. Tout comportement jugé abusif, inapproprié ou ne respectant pas les règles se verra soumis à une sanction.</p>
+      <p>Vous êtes ici dans l'optique de jouer rôleplay, de créer des scènes, et de vous amuser. Le savoir-vivre en communauté est primordial avant de débuter toute aventure sur Nova-Life.</p>
+      <p>L'emploi de propos racistes, homophobes, transphobes, antisémites, ou toute autre discrimination qu'elle soit religieuse ou ethnique sera sévèrement punie.</p>
+      <p>Les insultes et provocations sont déconseillées sur Nova-Life. Cela n'a jamais rendu une scène plus crédible ou plus agréable, bien au contraire. Votre sagesse et la maîtrise de soi sont deux énormes points forts dans une scène rôleplay. Les insultes et les provocations abusives seront sanctionnées.</p>
+      <p><em>Ce règlement a été mis à jour le 05/11/2024</em></p>
+      
+      <h3>Qualité du RP</h3>
+      <p>Dès votre arrivée en ville, vous devez avoir une petite idée du rôleplay que vous allez adopter. Le HRP vocal est strictement interdit. L'interruption de scène rôleplay est interdite et réservée uniquement aux membres de la modération.</p>
+      
+      <h3>Règles générales</h3>
+      <p>Le nombre de personnages par joueur est limité à 1. Il est strictement interdit d'effectuer des transactions ou partages de biens ou d'argent entre vos personnages.</p>
+      
+      <h3>Illégal</h3>
+      <p>En tant que citoyen, vous êtes responsable de vos actes et des conséquences qui en découleront. En cas d'implication dans l'illégal, vous acceptez les possibles conséquences.</p>
+      
+      <p style="padding: 16px; background: rgba(255, 107, 74, 0.1); border-left: 3px solid var(--corail); border-radius: 8px; margin-top: 16px;">
+        <strong>⚠️ Important :</strong> En cliquant sur "J'accepte", vous confirmez avoir lu et compris le règlement complet et vous vous engagez à le respecter.
+      </p>
+    </div>
+    <div class="reglement-accept-footer">
+      <button class="btn btn-discret" onclick="refuserReglement()">Refuser</button>
+      <button class="btn btn-plein" onclick="accepterReglement()">J'accepte le règlement</button>
+    </div>
+  </div>
+</div>
+
+<div class="liquid-bg" aria-hidden="true">
+  <div class="liquid-blob liquid-blob-1"></div>
+  <div class="liquid-blob liquid-blob-2"></div>
+  <div class="liquid-blob liquid-blob-3"></div>
+  <div class="liquid-blob liquid-blob-4"></div>
+</div>
+
+<div class="app">
+  <aside class="sidebar glass-surface">
+    <div class="brand">
+      <div style="display:flex; align-items:center; gap:11px;">
+        <div class="brand-mark">
+          <img
+            class="brand-logo"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVarsmtN-JiAMo00YvFvbk_V16cYWg04NYavrn9_za_A&s=10"
+            alt="French Riviera RP"
+          >
+        </div>
+        <div class="brand-text">
+          <h1>French Riviera RP</h1>
+          <p>Forum de la communauté</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-inner" id="zone-nav">
+      <button class="nav-link" data-vue="accueil"><span class="point"></span><span>Accueil</span></button>
+      <button class="nav-link" data-vue="annonces"><span class="point"></span><span>Annonces</span></button>
+      <button class="nav-link" data-vue="annonces-entreprise"><span class="point"></span><span>Annonces Entreprise</span></button>
+      <button class="nav-link" data-vue="reglement"><span class="point"></span><span>Règlement</span></button>
+      <button class="nav-link" data-vue="discussions"><span class="point"></span><span>Discussions</span></button>
+      <button class="nav-link" data-vue="discussions-rp"><span class="point"></span><span>Discussion RP</span></button>
+      <button class="nav-link" data-vue="boutique"><span class="point"></span><span>Boutique VIP</span></button>
+      <button class="nav-link" data-vue="candidatures"><span class="point"></span><span>Candidatures</span></button>
+      <button class="nav-link" data-vue="factions"><span class="point"></span><span>Factions &amp; entreprises</span></button>
+      <button class="nav-link" data-vue="support"><span class="point"></span><span>Support</span></button>
+      <button class="nav-link" data-vue="staff" id="onglet-staff" style="display:none;"><span class="point"></span><span>Chat Staff</span></button>
+      <button class="nav-link" data-vue="bannis"><span class="point"></span><span>Bannis</span></button>
+      <button class="nav-link" data-vue="gestion-roles" id="onglet-gestion-roles"><span class="point"></span><span>Gestion Rôles</span></button>
+    </div>
+
+    <div class="panel-en-ligne" id="panel-en-ligne-sidebar">
+      <h4><span class="dot"></span> En ligne (<span id="nb-en-ligne-sidebar">0</span>)</h4>
+      <div class="liste-en-ligne" id="liste-en-ligne-sidebar"></div>
+    </div>
+
+    <a href="https://discord.gg/ByqnJT7qve" target="_blank" rel="noopener" class="btn-discord-sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.249a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.036A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
+      <span>Rejoindre le Discord</span>
+    </a>
+
+    <div class="sidebar-pied">French Riviera RP<br>Forum communautaire</div>
+  </aside>
+
+  <div>
+    <div class="topbar glass-surface" id="zone-compte"></div>
+
+    <main>
+      <section class="view" id="vue-accueil">
+        <div class="hero">
+          <div class="eyebrow">Serveur ouvert</div>
+          <h2>Bienvenue sur la French Riviera</h2>
+          <p>Yachts, villas, embrouilles et opportunités au soleil. Le forum officiel pour suivre la vie du serveur, déposer ta candidature et échanger avec la communauté.</p>
+        </div>
+
+        <div class="stats-grille">
+          <div class="stat"><div class="nombre" id="stat-membres">0</div><div class="label">Membres</div></div>
+          <div class="stat"><div class="nombre" id="stat-sujets">0</div><div class="label">Sujets</div></div>
+          <div class="stat"><div class="nombre" id="stat-factions">0</div><div class="label">Factions</div></div>
+          <div class="stat"><div class="nombre" id="stat-en-ligne">0</div><div class="label">En ligne</div></div>
+        </div>
+
+        <div class="card card-pad bloc-gamemonitoring" style="margin-bottom:18px;">
+          <div id="mini-statut-serveur" style="margin-bottom:14px;"></div>
+          <a href="https://gamemonitoring.net/nova-life-amboise/servers/11810922" target="_blank" rel="noopener">
+            <img src="https://widgets.gamemonitoring.net/servers/11810922/560x95.svg" alt="Cote D'azur RolePlay" title="Cote D'azur RolePlay" style="max-width:100%; height:auto; border-radius:12px; display:block; margin:0 auto;">
+          </a>
+          <a href="https://gamemonitoring.net/nova-life-amboise/servers/11810922/vote" target="_blank" rel="noopener" class="btn btn-plein btn-vote-serveur" style="margin-top:14px;" onclick="recompenserVote()">🗳️ Voter pour le serveur</a>
+        </div>
+
+        <div class="card card-pad panel-en-ligne" style="margin-bottom:36px;">
+          <h4><span class="dot"></span> Membres en ligne sur le forum</h4>
+          <div class="liste-en-ligne" id="liste-en-ligne-accueil"></div>
+        </div>
+
+        <div class="section-title">
+          <h2>Explorer le forum</h2>
+          <div class="liseret"></div>
+        </div>
+        <div class="grille-sections">
+          <div class="card tuile-section" data-vue="annonces"><span class="icone">📣</span><h3>Annonces</h3><p>Mises à jour officielles du serveur</p></div>
+          <div class="card tuile-section" data-vue="annonces-entreprise"><span class="icone">🏢</span><h3>Annonces Entreprise</h3><p>Promeus ton entreprise ou ta faction RP</p></div>
+          <div class="card tuile-section" data-vue="reglement"><span class="icone">⚖️</span><h3>Règlement</h3><p>Les règles à respecter en RP</p></div>
+          <div class="card tuile-section" data-vue="discussions"><span class="icone">💬</span><h3>Discussions générales</h3><p>L'espace libre de la communauté</p></div>
+          <div class="card tuile-section" data-vue="discussions-rp"><span class="icone">🎭</span><h3>Discussion RP</h3><p>Échanges et scènes en roleplay</p></div>
+          <div class="card tuile-section" data-vue="boutique"><span class="icone">⭐</span><h3>Boutique VIP</h3><p>Utilise tes points pour obtenir des avantages IG</p></div>
+          <div class="card tuile-section" data-vue="candidatures"><span class="icone">📝</span><h3>Candidatures</h3><p>Rejoindre le whitelist du serveur</p></div>
+          <div class="card tuile-section" data-vue="factions"><span class="icone">🏛️</span><h3>Factions &amp; entreprises</h3><p>Les organisations RP actives</p></div>
+          <div class="card tuile-section" data-vue="support"><span class="icone">🎫</span><h3>Support</h3><p>Ouvrir un ticket auprès du staff</p></div>
+        </div>
+      </section>
+
+      <section class="view" id="vue-annonces">
+        <div class="section-title"><h2>Annonces officielles</h2><div class="liseret"></div></div>
+        <div class="card card-pad" style="margin-bottom:18px;" id="zone-formulaire-annonce"></div>
+        <div class="card card-pad" id="liste-annonces"></div>
+      </section>
+
+      <section class="view" id="vue-annonces-entreprise">
+        <div class="section-title"><h2>Annonces Entreprise</h2><div class="liseret"></div></div>
+        <div class="card card-pad" style="margin-bottom:18px;" id="zone-formulaire-annonce-entreprise"></div>
+        <div class="card card-pad" id="liste-annonces-entreprise"></div>
+      </section>
+
+      <section class="view" id="vue-reglement">
+        <div class="section-title"><h2>Règlement du serveur</h2><div class="liseret"></div></div>
+        <div class="card card-pad">
+          <div class="reglement-tabs">
+            <button class="reglement-tab active" data-tab="preambule">📜 Préambule</button>
+            <button class="reglement-tab" data-tab="rp">🎭 Qualité du RP</button>
+            <button class="reglement-tab" data-tab="general">⚖️ Règles générales</button>
+            <button class="reglement-tab" data-tab="immobilier">🏠 Immobilier</button>
+            <button class="reglement-tab" data-tab="vehicules">🚗 Véhicules</button>
+            <button class="reglement-tab" data-tab="entreprises">🏢 Entreprises</button>
+            <button class="reglement-tab" data-tab="illegal">⚠️ Illégal</button>
+            <button class="reglement-tab" data-tab="mort">💀 Mort RP</button>
+          </div>
+          
+          <div id="contenu-reglement" style="color: var(--texte-1); line-height: 1.8;">
+            <div class="reglement-content active" id="preambule">
+              <h3 style="color: var(--turquoise); margin-top: 0;">Préambule</h3>
+              <p>En jouant sur le serveur officiel de Nova-Life : Amboise, vous acceptez le règlement suivant et vous engagez à le respecter en toutes circonstances. Tout comportement jugé abusif, inapproprié ou ne respectant pas les règles se verra soumis à une sanction.</p>
+              <p>Vous êtes ici dans l'optique de jouer rôleplay, de créer des scènes, et de vous amuser. Le savoir-vivre en communauté est primordial avant de débuter toute aventure sur Nova-Life.</p>
+              <p>L'emploi de propos racistes, homophobes, transphobes, antisémites, ou toute autre discrimination qu'elle soit religieuse ou ethnique sera sévèrement punie.</p>
+              <p>Les insultes et provocations sont déconseillées sur Nova-Life. Cela n'a jamais rendu une scène plus crédible ou plus agréable, bien au contraire. Votre sagesse et la maîtrise de soi sont deux énormes points forts dans une scène rôleplay. Les insultes et les provocations abusives seront sanctionnées.</p>
+              <p><em>Ce règlement a été mis à jour le 05/11/2024</em></p>
+            </div>
+            
+            <div class="reglement-content" id="rp">
+              <h3 style="color: var(--turquoise); margin-top: 0;">Qualité du RP</h3>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Votre RP</h4>
+              <p>Dès votre arrivée en ville, vous devez avoir une petite idée du rôleplay que vous allez adopter : légal, illégal, une personne plutôt gentille, agressive ou sur la défensive, ...</p>
+              <p>Vous ne jouez pas un rôleplay mouche, ayez au moins la dignité d'avoir un rôleplay d'une qualité d'un minima respectable : demandez-vous toujours si cela reste possible ou réalisable dans la vraie vie.</p>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">HRP Vocal</h4>
+              <p>En arrivant en jeu, il est fortement possible que vous ne connaissiez pas les touches. Renseignez-vous dans vos paramètres ou sur le Discord. Dans le cas où vous ne connaissez pas quelque chose, vous pouvez toujours demander à un autre citoyen quel est le muscle (équivalent RP d'une touche) pour effectuer l'action.</p>
+              <p>Le HRP vocal est strictement interdit, même pour signaler un mauvais comportement à un joueur. S'il ne joue pas correctement une scène, ce n'est pas grave. Attendez d'avoir terminé la scène pour lui expliquer via le tchat écrit ou contactez directement la modération à l'aide d'un ticket.</p>
+              <p>Dès lors que vous parlez avec votre microphone en jeu, vous êtes dans la peau de votre personnage et devez donc agir en conséquence. Le HRP est interdit sauf en présence d'un membre du staff en service. Une mention STAFF apparaît sur la veste du modérateur lorsqu'il est en service.</p>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Tchat écrit et vocal</h4>
+              <p>Hurler dans le tchat vocal/écrit ne vous fera pas obtenir plus d'attention. Vous risquez une sanction dans le cas ou vous en abusez et que ce n'est pas dans le cadre d'une scène RP.</p>
+              <p>Tous les messages HRP dans le tchat doivent être ignorés (annonce admin ou autre information HRP) puisqu'ils ne sont en aucun cas liés à votre rôleplay.</p>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Interruption de scène</h4>
+              <p>L'interruption de scène rôleplay est interdite et réservée uniquement aux membres de la modération.</p>
+              <p>Même si la scène n'est pas correctement jouée, vous serez amené à la poursuivre jusqu'à sa fin. Vous pourrez rapporter le joueur fautif par la suite et être dédommagé en cas de pertes.</p>
+            </div>
+            
+            <div class="reglement-content" id="general">
+              <h3 style="color: var(--turquoise); margin-top: 0;">Règles générales</h3>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Multi-personnages</h4>
+              <p>Le nombre de personnages par joueur est limité à 1. Vous devrez effectuer une demande et la motiver auprès de la modération pour créer un second personnage.</p>
+              <p>Il est strictement interdit d'effectuer des transactions ou partages de biens ou d'argent entre vos personnages.</p>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Screens RP</h4>
+              <p>Les images personnalisées affichées en jeu ne doivent en aucun cas être à caractère pornographique, homophobe, antisémite ou tout simplement désobligeant.</p>
+              <p>Il est obligatoire de ne pas dépasser la taille maximale de l'image en fonction du panneau sans quoi l'image sera automatiquement supprimée. Les panneaux et leur taille maximale sont les suivants :</p>
+              <ul style="margin-left: 20px;">
+                <li>Panneau publicitaire (59) - 780x439 pixels</li>
+                <li>Panneau mural (1070) - 500x500 pixels</li>
+                <li>Panneau personnalisé (1141) - 500x184 pixels</li>
+                <li>Panneau routier custom (1153) - 350x350 pixels</li>
+                <li>Bannière verticale (1154) - 700x700 pixels</li>
+                <li>Tableau custom (1163) - 500x500 pixels</li>
+                <li>Tapis (1170) - 500x500 pixels</li>
+                <li>Tableau custom (petit) (1174) - 500x500 pixels</li>
+              </ul>
+            </div>
+            
+            <div class="reglement-content" id="immobilier">
+              <h3 style="color: var(--turquoise); margin-top: 0;">Immobilier</h3>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Constructions annexes</h4>
+              <p>Toute construction annexe doit d'abord être signalée et validée par le service urbanisme du gouvernement avant d'être réalisée.</p>
+              <p>La construction/destruction ne pourra se faire qu'après que le délai indiqué sur le permis soit écoulé sous peine de sanctions.</p>
+              <p>Les constructions dans les égouts sont autorisées à seule condition qu'elles soient accessibles à tout instant (pas de porte entre autres).</p>
+            </div>
+            
+            <div class="reglement-content" id="vehicules">
+              <h3 style="color: var(--turquoise); margin-top: 0;">Véhicules</h3>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Réparations et peintures</h4>
+              <ul style="margin-left: 20px;">
+                <li>2h à 24h dans le cadre d'une réparation et en fonction de la complexité</li>
+                <li>24h dans le cadre d'une peinture ou flocage (sauf s'il s'agit d'une modification mineure)</li>
+              </ul>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Off-Road</h4>
+              <ul style="margin-left: 20px;">
+                <li>Citroën Berlingo</li>
+                <li>Peugeot 5008</li>
+                <li>Range River</li>
+                <li>Korn Ranger</li>
+              </ul>
+            </div>
+            
+            <div class="reglement-content" id="entreprises">
+              <h3 style="color: var(--turquoise); margin-top: 0;">Entreprises</h3>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Création</h4>
+              <p>Il n'est possible de créer ou reprendre une entreprise que tous les 30 jours minimum.</p>
+              <p>Pour créer votre entreprise, il est important d'être un minimum présent en ville et motivé. Vous devrez réaliser un dossier d'entreprise qui comprendra :</p>
+              <ul style="margin-left: 20px;">
+                <li>Présentation de l'entreprise</li>
+                <li>Motivations</li>
+                <li>Objectifs</li>
+                <li>Fonctionnement</li>
+                <li>Hiérarchie</li>
+                <li>Logo</li>
+                <li>Discord (facultatif)</li>
+              </ul>
+              <p>Une fois le dossier réalisé, vous devrez le transmettre au gouvernement en passant par un ticket Discord afin qu'il soit étudié.</p>
+            </div>
+            
+            <div class="reglement-content" id="illegal">
+              <h3 style="color: var(--turquoise); margin-top: 0;">Illégal</h3>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Informations Important !</h4>
+              <ul style="margin-left: 20px;">
+                <li>la possession d'arme</li>
+                <li>la production et revente de drogue</li>
+                <li>les agressions, braquages, ...</li>
+                <li>le traffic sur le marché noir ou avec une organisation criminelle</li>
+                <li>la violation de propriété</li>
+                <li>la corruption</li>
+                <li>toute autre activité allant à l'encontre de la loi</li>
+              </ul>
+              <p>En tant que citoyen, vous êtes responsable de vos actes et des conséquences qui en découleront. De ce fait, selon le contexte et l'implication de votre personnage, ce dernier pourra être soumis à la mort RP.</p>
+              <p>En cas d'implication dans l'illégal, vous acceptez les possibles conséquences et le fait que les règles annotées d'une * ne s'appliquent pas à votre personnage.</p>
+              <p>Étant donné les risques encourus, un joueur ne peut-être forcé à participer à des activités illégales contre son grès.</p>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Drogue Nouveau !</h4>
+              <p>Les pots doivent être placés de façon réaliste, ne pas se superposer ou s'entasser.</p>
+              <p>Pour cacher votre production de drogue, vous ne pouvez utiliser que des objets facilement amovibles tels qu'une armoire, une commode ou autre. Ces meubles pourront être déplacés par un membre des forces de l'ordre lors d'une perquisition.</p>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Braquages et enlèvements</h4>
+              <ul style="margin-left: 20px;">
+                <li>Gare routière</li>
+                <li>Auto école</li>
+                <li>Commissariat</li>
+                <li>Hôpital</li>
+                <li>Banque</li>
+                <li>Dépôt-presto</li>
+                <li>Mairie</li>
+                <li>Centre commercial</li>
+                <li>Mines</li>
+              </ul>
+              <p>Il est interdit de procéder à un braquage à l'intérieur d'un bâtiment recevant du public.</p>
+            </div>
+            
+            <div class="reglement-content" id="mort">
+              <h3 style="color: var(--turquoise); margin-top: 0;">Mort RP</h3>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Définition</h4>
+              <p>Mort définitive d'un personnage en jeu qui emporte avec lui l'intégralité de ses biens et sa fortune (suppression). Peut être souhaitée par le joueur en question, un autre joueur ou un membre de la modération, et sera incontestable selon le contexte et l'implication de votre personnage dans celui-ci.</p>
+              <p><em>Exemple: Vous décidez de tenir tête à des preneurs d'otages armés jusqu'aux dents, vous ne sortirez probablement pas en un seul morceau...</em></p>
+              
+              <h4 style="color: var(--texte-1); margin-top: 16px;">Dossier</h4>
+              <ul style="margin-left: 20px;">
+                <li>Nom de la victime</li>
+                <li>Nom du requérant</li>
+                <li>Contexte</li>
+                <li>Type de mort</li>
+                <li>Date prévisionnelle</li>
+              </ul>
+              <p>Une fois le dossier réalisé, vous devrez le transmettre à la modération en passant par un ticket Discord afin qu'il soit étudié.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="vue-discussions">
+        <div class="section-title"><h2>Discussions générales</h2><div class="liseret"></div></div>
+        <div class="card card-pad" style="margin-bottom:18px;" id="zone-formulaire-discussion"></div>
+        <div class="card card-pad" id="liste-discussions"></div>
+      </section>
+
+      <section class="view" id="vue-discussions-rp">
+        <div class="section-title"><h2>Discussion RP</h2><div class="liseret"></div></div>
+        <div class="card card-pad" style="margin-bottom:18px;" id="zone-formulaire-discussion-rp"></div>
+        <div class="card card-pad" id="liste-discussions-rp"></div>
+      </section>
+
+      <section class="view" id="vue-boutique">
+        <div class="section-title"><h2>Boutique VIP</h2><div class="liseret"></div><span class="solde-points" id="solde-points-boutique">0 pts</span></div>
+        <div class="card card-pad" style="margin-bottom:18px;">
+          <h3 style="font-size:15px; margin-bottom:10px;">Gagner des points</h3>
+          <p style="font-size:13px; color:var(--texte-2); margin:0;">Message publié : <strong style="color:var(--jaune-sable);">20 pts</strong> · Vote serveur : <strong style="color:var(--jaune-sable);">200 pts</strong> avec cooldown 12h. <strong>Les grades boutique sont validés par le staff</strong> (durée 1 mois).</p>
+        </div>
+        <div class="grille-boutique" id="liste-boutique"></div>
+      </section>
+
+      <section class="view" id="vue-candidatures">
+        <div class="section-title"><h2>Candidatures whitelist</h2><div class="liseret"></div></div>
+        <div class="deux-colonnes">
+          <div>
+            <div class="card card-pad" id="zone-formulaire-candidature" style="margin-bottom:18px;"></div>
+            <div class="card card-pad" id="liste-candidatures-perso"></div>
+          </div>
+          <div class="card card-pad">
+            <h3 style="font-size:15px; margin-bottom:10px;">Comment ça marche</h3>
+            <p style="font-size:13px; color:var(--texte-2);">Dépose ta fiche de personnage. Le staff l'examine et change son statut.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="vue-factions">
+        <div class="section-title"><h2>Factions &amp; entreprises RP</h2><div class="liseret"></div></div>
+        <div class="card card-pad" style="margin-bottom:18px;" id="zone-formulaire-faction"></div>
+        <div class="grille-factions" id="liste-factions"></div>
+      </section>
+
+      <section class="view" id="vue-support">
+        <div class="section-title"><h2>Support &amp; tickets</h2><div class="liseret"></div></div>
+        <div class="card card-pad" style="margin-bottom:18px;" id="zone-formulaire-ticket"></div>
+        <div class="card card-pad" id="liste-tickets"></div>
+      </section>
+
+      <section class="view" id="vue-staff">
+        <div class="section-title"><h2>Chat Staff</h2><div class="liseret"></div></div>
+        <div class="card card-pad" style="margin-bottom:18px;">
+          <p style="font-size:13px; color:var(--texte-2); margin:0 0 12px;">Espace réservé au staff. Mentionne un membre avec <strong>@pseudo</strong> pour lui envoyer une notification.</p>
+          <div class="champ" style="margin-bottom:0;">
+            <textarea id="staff-message-input" placeholder="Message staff… Utilise @Pseudo pour mentionner" rows="2"></textarea>
+          </div>
+          <button class="btn btn-plein" style="margin-top:12px;" onclick="envoyerMessageStaff()">Envoyer</button>
+        </div>
+        <div class="card card-pad" style="margin-bottom:18px;" id="zone-commandes-boutique-staff"></div>
+        <div class="card card-pad" id="liste-staff-messages"></div>
+      </section>
+
+      <section class="view" id="vue-bannis">
+        <div class="section-title"><h2>Liste des bannis</h2><div class="liseret"></div></div>
+        <div class="card card-pad" style="margin-bottom:18px;" id="zone-formulaire-bannis"></div>
+        <div class="card card-pad">
+          <table id="tableau-bannis">
+            <thead><tr><th>Joueur</th><th>Motif</th><th>Durée</th><th>Date</th><th>Staff</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="liste-vide" id="bannis-vide" style="display:none;">Aucun joueur banni pour le moment.</div>
+        </div>
+      </section>
+
+      <section class="view" id="vue-gestion-roles">
+        <div class="section-title"><h2>Gestion de la Communauté &amp; Rôles</h2><div class="liseret"></div></div>
+        <div class="card card-pad">
+          <p style="font-size: 13.5px; color: var(--texte-2); margin-bottom: 16px;">Modifier en temps réel les permissions et les grades des membres enregistrés.</p>
+          <div class="liste-roles" id="liste-membres-roles"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      French Riviera RP — forum communautaire officiel &middot; <span class="or">Ambiance French Riviera</span>
+    </footer>
+  </div>
+</div>
+
+<div class="panneau-notifications" id="panneau-notifications"></div>
+
+<div class="voile" id="voile-connexion">
+  <div class="modale">
+    <h3>Connexion</h3>
+    <div class="sous-titre">Accède à ton compte du forum</div>
+    <div class="champ">
+      <label for="co-pseudo">Pseudo</label>
+      <input id="co-pseudo" type="text" placeholder="Ton pseudo">
+    </div>
+    <div class="champ">
+      <label for="co-mdp">Mot de passe</label>
+      <input id="co-mdp" type="password" placeholder="••••••••">
+    </div>
+    
+    <label class="rester-connecte-zone">
+      <input type="checkbox" id="co-rester">
+      <span>Rester connecté</span>
+    </label>
+
+    <div class="erreur-msg" id="co-erreur"></div>
+    <div class="modale-pied">
+      <button class="btn btn-discret btn-petit" onclick="fermerModale('voile-connexion'); ouvrirModale('voile-inscription');">Créer un compte</button>
+      <button class="btn btn-plein" onclick="connecterUtilisateur()">Se connecter</button>
+    </div>
+  </div>
+</div>
+
+<div class="voile" id="voile-inscription">
+  <div class="modale">
+    <h3>Inscription</h3>
+    <div class="sous-titre">Rejoins la communauté French Riviera RP</div>
+    <div class="champ">
+      <label for="in-pseudo">Pseudo</label>
+      <input id="in-pseudo" type="text" placeholder="Choisis un pseudo">
+    </div>
+    <div class="champ">
+      <label for="in-mdp">Mot de passe</label>
+      <input id="in-mdp" type="password" placeholder="6 caractères minimum">
+    </div>
+    <div class="erreur-msg" id="in-erreur"></div>
+    <div class="modale-pied">
+      <button class="btn btn-discret btn-petit" onclick="fermerModale('voile-inscription'); ouvrirModale('voile-connexion');">J'ai déjà un compte</button>
+      <button class="btn btn-plein" onclick="inscrireUtilisateur()">S'inscrire</button>
+    </div>
+  </div>
+</div>
+
+<div class="voile" id="voile-profil">
+  <div class="modale">
+    <h3>Modifier mon profil</h3>
+    <div class="sous-titre">Change ton pseudo ou ta photo de profil</div>
+
+    <div class="champ" style="text-align:center;">
+      <label>Photo de profil</label>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:6px;">
+        <div id="pr-avatar-apercu" class="avatar" style="width:64px; height:64px; font-size:22px;"></div>
+        <input type="file" id="pr-photo-fichier" accept="image/*" style="display:none;" onchange="previsualiserPhotoProfil(event)">
+        <button type="button" class="btn btn-discret btn-petit" onclick="document.getElementById('pr-photo-fichier').click()">📷 Choisir une photo</button>
+      </div>
+    </div>
+
+    <div class="champ">
+      <label for="pr-pseudo">Pseudo</label>
+      <input id="pr-pseudo" type="text" placeholder="Ton nouveau pseudo">
+    </div>
+
+    <div class="erreur-msg" id="pr-erreur"></div>
+    <div class="modale-pied">
+      <button class="btn btn-discret btn-petit" onclick="fermerModale('voile-profil')">Annuler</button>
+      <button class="btn btn-danger btn-petit" onclick="supprimerCompte()" style="margin-left:auto;">🗑️ Supprimer mon compte</button>
+      <button class="btn btn-plein" onclick="enregistrerProfil()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="voile" id="voile-warn">
+  <div class="modale">
+    <h3>⚠️ Ajouter un avertissement</h3>
+    <div class="sous-titre">Sanctionner un membre pour non-respect des règles</div>
+    <div class="champ">
+      <label for="warn-pseudo">Membre concerné</label>
+      <input id="warn-pseudo" type="text" placeholder="Pseudo du membre" readonly>
+    </div>
+    <div class="champ">
+      <label for="warn-motif">Motif de l'avertissement</label>
+      <textarea id="warn-motif" placeholder="Raison de l'avertissement..." rows="3"></textarea>
+    </div>
+    <div class="erreur-msg" id="warn-erreur"></div>
+    <div class="modale-pied">
+      <button class="btn btn-discret btn-petit" onclick="fermerModale('voile-warn')">Annuler</button>
+      <button class="btn btn-plein" style="background:var(--rouge);" onclick="confirmerWarn()">⚠️ Avertir</button>
+    </div>
+  </div>
+</div>
+
+<div class="voile" id="voile-warns-liste">
+  <div class="modale" style="max-width:600px;">
+    <h3>📋 Historique des avertissements</h3>
+    <div class="sous-titre" id="warns-liste-pseudo"></div>
+    <div id="warns-liste-contenu" style="max-height:400px; overflow-y:auto; margin-top:16px;"></div>
+    <div class="modale-pied">
+      <button class="btn btn-plein" onclick="fermerModale('voile-warns-liste')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SERVEUR_URL = "https://frenchrivierarp.fr";
+const LOGO_SITE = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVarsmtN-JiAMo00YvFvbk_V16cYWg04NYavrn9_za_A&s=10";
+const LOGO_STAFF = "https://cdn3.emoji.gg/emojis/9954-blurple-shield.png";
+const LOGO_FONDATEUR = "https://cdn-icons-png.freepik.com/512/6830/6830335.png";
+const LOGO_ADMIN = "https://cdn3.emoji.gg/emojis/4631-admin-red.png";
+const LOGO_MINI_VIP = "https://cdn-icons-png.flaticon.com/512/10605/10605367.png";
+const LOGO_VIP = "https://cdn3.emoji.gg/emojis/3034-vip-icon.png";
+const LOGO_ULTRA_VIP = "https://cdn3.emoji.gg/emojis/70926-opal-nitro.png";
+const DUREE_VIP_MS = 30 * 24 * 60 * 60 * 1000;
+const EMOJIS_REACTION = ['❤️', '🔥', '👍', '😂', '😮'];
+
+let session = null;
+let cache = { utilisateurs:{}, annonces:[], annoncesEntreprise:[], discussions:[], discussionsRP:[], candidatures:[], factions:[], tickets:[], bannis:[], notifications:{}, warns:{}, boutique:{ points:{}, achats:[], derniersVotes:{} }, staff:{ messages:[], sanctions:[] }, messages:{}, conversations:{} };
+let statutServeur = null;
+let intervalleStatutServeur = null;
+let listePresence = [];
+
+const ROLES = {
+  MEMBRE:'Membre',
+  MODERATEUR:'Modérateur',
+  TEST_MODERATEUR:'Test Modérateur',
+  ADMINISTRATEUR:'Administrateur',
+  TEST_ADMIN:'Test Admin',
+  SUPPORT:'Support',
+  TEST_SUPPORT:'Test Support',
+  GERANT:'Gérant',
+  GERANT_STAFF:'Gérant Staff',
+  CO_FONDATEUR:'Co-Fondateur',
+  FONDATEUR:'Fondateur',
+  STAFF:'Staff',
+  SAPEURS_POMPIERS:'Sapeurs Pompiers',
+  POLICE_NATIONALE:'Police Nationale',
+  GENDARMERIE_NATIONALE:'Gendarmerie Nationale',
+  SAMU:'SAMU',
+  BUS:'Bus',
+  CRIMINEL:'Criminel'
+};
+const POINTS_MESSAGE = 20;
+const POINTS_VOTE = 200;
+const COOLDOWN_VOTE_MS = 12 * 60 * 60 * 1000;
+const PACKS_VIP = [
+  { id:'mini-vip', nom:'Mini VIP', prix:1500, duree:'1 mois', logo:LOGO_MINI_VIP, avantages:['Durée : 1 mois', '50K euros IG', '2 métiers', 'Logo Mini VIP', 'Pseudo multicolore'] },
+  { id:'vip', nom:'VIP', prix:4500, duree:'1 mois', logo:LOGO_VIP, avantages:['Durée : 1 mois', '100K euros IG', '2 métiers', 'Audi S7 sport', 'Logo VIP', 'Pseudo multicolore'] },
+  { id:'ultra-vip', nom:'ULTRA VIP', prix:12000, duree:'1 mois', logo:LOGO_ULTRA_VIP, avantages:['Durée : 1 mois', '500K euros IG', '2 métiers', 'Audi S7 sport', 'Master', 'Grande villa incluse', 'Logo ULTRA VIP'] }
+];
+
+async function chargerTout(){
+  try{
+    const pseudoEnc = session ? encodeURIComponent(session.pseudo) : '';
+    const userCle = session ? cleUtilisateur(session.pseudo) : '';
+    const roleEnc = session ? encodeURIComponent(getUtilisateur(session.pseudo)?.role || session.role) : 'Visiteur';
+    
+    const reponse = await fetch(`${SERVEUR_URL}/api/load?pseudo=${pseudoEnc}&role=${roleEnc}`);
+    if(reponse.ok) {
+      cache = await reponse.json();
+      if (!cache.notifications) cache.notifications = {};
+      if (!cache.warns) cache.warns = {};
+      if (!cache.boutique) cache.boutique = { points:{}, achats:[], derniersVotes:{} };
+      if (!cache.boutique.points) cache.boutique.points = {};
+      if (!cache.boutique.achats) cache.boutique.achats = [];
+      if (!cache.boutique.derniersVotes) cache.boutique.derniersVotes = {};
+      if (!cache.boutique.commandes) cache.boutique.commandes = [];
+      if (!cache.staff) cache.staff = { messages: [], sanctions: [] };
+      if (!cache.staff.messages) cache.staff.messages = [];
+      if (!cache.messagesPrives) cache.messagesPrives = { conversations: [], messages: [] };
+      if (!cache.messagesPrives.conversations) cache.messagesPrives.conversations = [];
+      if (!cache.messagesPrives.messages) cache.messagesPrives.messages = [];
+      if (cache.utilisateursEnLigne) listePresence = cache.utilisateursEnLigne;
+    }
+  }catch(e){ console.error("Erreur serveur :", e); }
+}
+
+async function sauver(cle){
+  try{
+    const reponse = await fetch(`${SERVEUR_URL}/api/save`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cle: cle, donnees: cache[cle], pseudo: session?.pseudo || '' })
+    });
+    if (!reponse.ok) {
+      const err = await reponse.json().catch(() => ({}));
+      console.error('Erreur sauvegarde :', err.error || reponse.status);
+      return false;
+    }
+    return true;
+  }catch(e){ console.error("Erreur sauvegarde :", e); return false; }
+}
+
+/* ---------- TEMPS RÉEL (Socket.IO) ----------
+   Dès qu'un autre utilisateur publie ou modifie quelque chose, le serveur diffuse un événement
+   et tout le monde recharge les données automatiquement, sans avoir besoin de rafraîchir la page. */
+let socketTempsReel = null;
+let dernierNbNotifs = 0;
+let dernierNbCommandesStaff = 0;
+
+function initialiserTempsReel(){
+  if(typeof io === 'undefined') { console.warn("[Temps réel] Bibliothèque Socket.IO non chargée."); return; }
+  socketTempsReel = io(SERVEUR_URL);
+
+  socketTempsReel.on('connect', () => {
+    console.log("[Temps réel] Connecté au serveur.");
+    envoyerPresenceSocket();
+  });
+
+  socketTempsReel.on('donnees-mises-a-jour', async () => {
+    const cleSession = session ? cleUtilisateur(session.pseudo) : null;
+    const notifsAvant = cleSession ? (cache.notifications?.[cleSession] || []).filter(n => !n.lu) : [];
+    const idsNotifsAvant = new Set(notifsAvant.map(n => n.id));
+    const nbNotifsAvant = notifsAvant.length;
+    const nbCommandesAvant = verifierPermissions().estStaff
+      ? (cache.boutique?.commandes || []).filter(c => c.statut === 'en_attente').length
+      : 0;
+
+    await chargerTout();
+    rendreListesUniquement();
+    afficherUtilisateursEnLigne();
+    rendreNotifications();
+    rendreZoneCompte();
+
+    const notifsApres = cleSession ? (cache.notifications?.[cleSession] || []).filter(n => !n.lu) : [];
+    const nbNotifsApres = notifsApres.length;
+    const nouvellesMentions = notifsApres.filter(n => n.type === 'mention' && !idsNotifsAvant.has(n.id));
+
+    if (session && nouvellesMentions.length) {
+      jouerSonNotification();
+      animerBoutonNotifications();
+      nouvellesMentions.forEach(n => {
+        const auteur = n.auteur ? `@${n.auteur}` : 'Quelqu\'un';
+        afficherToastNotification(`🔔 ${auteur} vous a mentionné${n.contexte ? ' · ' + n.contexte : ''}`);
+      });
+    } else if (session && nbNotifsApres > nbNotifsAvant) {
+      jouerSonNotification();
+      animerBoutonNotifications();
+      afficherToastNotification('🔔 Nouvelle notification');
+    }
+
+    if (verifierPermissions().estStaff) {
+      const nbCommandesApres = (cache.boutique?.commandes || []).filter(c => c.statut === 'en_attente').length;
+      if (nbCommandesApres > nbCommandesAvant) {
+        jouerSonNotification();
+        afficherToastNotification('🛒 Nouvelle demande boutique');
+        rendreCommandesBoutiqueStaff();
+      }
+    }
+  });
+
+  socketTempsReel.on('notification-mention', (data) => {
+    if (!session) return;
+    if (data.destinataireCle !== cleUtilisateur(session.pseudo)) return;
+    jouerSonNotification();
+    animerBoutonNotifications();
+    const auteur = data.auteur ? `@${data.auteur}` : 'Quelqu\'un';
+    afficherToastNotification(`🔔 ${auteur} vous a mentionné${data.contexte ? ' · ' + data.contexte : ''}`);
+  });
+
+  socketTempsReel.on('nouveau-message-prive', async (data) => {
+    if (session?.pseudo === data.destinataire) {
+      jouerSonNotification();
+      animerBoutonMessagerie();
+      const auteur = data.message?.auteur || 'un membre';
+      afficherToastNotification(`💬 Nouveau message de ${auteur}`);
+    }
+    await chargerTout();
+    rendreZoneCompte();
+    const panneau = document.getElementById('panneau-messagerie');
+    if (panneau?.classList.contains('ouvert')) chargerConversations();
+    if (conversationActive) chargerMessages(true);
+  });
+
+  socketTempsReel.on('messages-lus', async () => {
+    await chargerTout();
+    rendreZoneCompte();
+    if (conversationActive) chargerMessages();
+  });
+
+  socketTempsReel.on('presence-mise-a-jour', (utilisateurs) => {
+    listePresence = utilisateurs || [];
+    afficherUtilisateursEnLigne();
+  });
+
+  socketTempsReel.on('nouveau-ticket-staff', async (data) => {
+    console.log('[Ticket Debug Client] Événement reçu:', data);
+    if (!session) {
+      console.log('[Ticket Debug Client] Pas de session');
+      return;
+    }
+    // Vérifier si l'utilisateur est staff
+    const roleLower = session.role?.toLowerCase() || '';
+    const estStaff = ['fondateur', 'co-fondateur', 'co fondateur', 'gérant staff', 'gerant staff', 'gérant', 'gerant', 'administrateur', 'admin', 'modérateur', 'moderateur', 'support', 'staff'].includes(roleLower);
+    console.log('[Ticket Debug Client] Role:', roleLower, 'Est staff:', estStaff);
+    
+    if (estStaff) {
+      console.log('[Ticket Debug Client] Notification envoyée');
+      jouerSonNotification();
+      animerBoutonNotifications();
+      const auteur = data.auteur || 'un membre';
+      const sujet = data.sujet || 'Nouveau ticket';
+      afficherToastNotification(`🎫 Nouveau ticket de ${auteur} : ${sujet}`);
+      await chargerTout();
+      rendreTickets();
+    } else {
+      console.log('[Ticket Debug Client] Utilisateur non staff, notification ignorée');
+    }
+  });
+
+  socketTempsReel.on('disconnect', () => {
+    console.log("[Temps réel] Déconnecté, tentative de reconnexion automatique...");
+  });
+}
+
+function envoyerPresenceSocket(){
+  if (!socketTempsReel?.connected) return;
+  socketTempsReel.emit('presence', session ? session.pseudo : '');
+}
+
+/* ---------- STATUT SERVEUR (lecture de server.json côté backend, format A2S) ---------- */
+async function chargerStatutServeur(){
+  try{
+    const reponse = await fetch(`${SERVEUR_URL}/api/server-status`, { cache: 'no-store' });
+    if(!reponse.ok) throw new Error('reponse non ok');
+    const donnees = await reponse.json();
+    // donnees attendu (format A2S brut) : { online, name, map, players: [{name, score, duration}], maxplayers, numplayers, ping }
+    statutServeur = { ...donnees, online: donnees.online !== false, erreur: null };
+  }catch(e){
+    console.error("Erreur statut serveur :", e);
+    statutServeur = { online: false, erreur: true };
+  }
+}
+async function rafraichirStatutServeur(){
+  await chargerStatutServeur();
+  rendreStatutServeurMini();
+  rendreStatutServeurComplet();
+}
+function copierIpServeur(){ /* retiré — statut via GameMonitoring uniquement */ }
+
+function formaterTexteAvecMentions(texte){
+  const ech = echapper(texte ?? '');
+  return ech.replace(/(^|[\s(])@([A-Za-zÀ-ÿ0-9_.-]{2,40})(?=$|[\s),.!?;:])/g, '$1<span class="mention-highlight">@$2</span>');
+}
+
+function trouverCleParPseudo(pseudo){
+  const cible = String(pseudo || '').trim().toLowerCase();
+  if (!cible) return null;
+  if (cache.utilisateurs[cible]) return cible;
+  const trouve = Object.entries(cache.utilisateurs || {}).find(([, u]) =>
+    String(u.pseudo || '').toLowerCase() === cible
+  );
+  return trouve ? trouve[0] : null;
+}
+
+async function traiterMentionsDansMessage(texte, contexte){
+  const mentions = extraireMentions(texte);
+  for (const cle of mentions) {
+    if (session && cle === trouverCleParPseudo(session.pseudo)) continue;
+    await creerNotification(cle, {
+      type: 'mention',
+      auteur: session?.pseudo || '',
+      message: texte.slice(0, 200),
+      contexte
+    });
+  }
+}
+
+async function creerNotification(cleDest, { type, auteur, message, contexte }){
+  if (!cleDest) return;
+  if (!cache.notifications) cache.notifications = {};
+  if (!cache.notifications[cleDest]) cache.notifications[cleDest] = [];
+  cache.notifications[cleDest].unshift({
+    id: genererId(),
+    type: type || 'info',
+    auteur: auteur || '',
+    message,
+    contexte: contexte || '',
+    lu: false,
+    date: new Date().toISOString()
+  });
+  await sauver('notifications');
+}
+
+function extraireMentions(texte){
+  const mentions = [];
+  const regex = /(^|[\s(])@([A-Za-zÀ-ÿ0-9_.-]{2,40})(?=$|[\s),.!?;:])/g;
+  let m;
+  while ((m = regex.exec(texte || '')) !== null) {
+    const cle = trouverCleParPseudo(m[2]);
+    if (cle && !mentions.includes(cle)) mentions.push(cle);
+  }
+  return mentions;
+}
+
+function rendreReactions(cle, item){
+  if (!session) return '';
+  const reactions = item.reactions || {};
+  const pills = Object.entries(reactions).map(([emoji, users]) => {
+    const actif = users.includes(session.pseudo);
+    return `<button type="button" class="reaction-pill ${actif ? 'actif' : ''}" onclick="toggleReaction('${cle}', '${item.id}', '${emoji}')">${emoji} <span class="count">${users.length}</span></button>`;
+  }).join('');
+  const addBtns = EMOJIS_REACTION.map(e =>
+    `<button type="button" title="Réagir ${e}" onclick="toggleReaction('${cle}', '${item.id}', '${e}')">${e}</button>`
+  ).join('');
+  return `<div class="reactions-bar">${pills}<span class="reactions-add">${addBtns}</span></div>`;
+}
+
+async function toggleReaction(cle, id, emoji){
+  if (!session) { alert('Connecte-toi pour réagir.'); return; }
+  try {
+    const reponse = await fetch(`${SERVEUR_URL}/api/reaction`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cle, id, emoji, pseudo: session.pseudo })
+    });
+    if (reponse.ok) {
+      await chargerTout();
+      if (cle === 'annonces') rendreAnnonces();
+      else if (cle === 'discussions') rendreDiscussions();
+      else if (cle === 'discussionsRP') rendreDiscussionsRP();
+      else if (cle === 'annoncesEntreprise') rendreAnnoncesEntreprise();
+    }
+  } catch (e) { console.error(e); }
+}
+function rendreStatutServeurMini(){
+  const zone = document.getElementById('mini-statut-serveur');
+  if(!zone) return;
+  if(!statutServeur){
+    zone.innerHTML = `<div class="statut-entete-mini"><span class="statut-puce hors-ligne"></span><div><div class="titre-mini">Chargement du serveur…</div></div></div>`;
+    return;
+  }
+  const enLigne = statutServeur.online && !statutServeur.erreur;
+  const joueurs = statutServeur.numplayers ?? (statutServeur.players?.length || 0);
+  const max = statutServeur.maxplayers ?? '?';
+  zone.innerHTML = `
+    <div class="statut-entete-mini">
+      <span class="statut-puce ${enLigne ? 'en-ligne' : 'hors-ligne'}"></span>
+      <div>
+        <div class="titre-mini">${enLigne ? '🟢 Serveur en ligne' : '🔴 Serveur hors ligne'}</div>
+        <div class="sous-mini">${enLigne ? echapper(statutServeur.name || "Côte d'Azur RolePlay") + ' · ' + joueurs + '/' + max + ' joueurs' : 'Indisponible pour le moment'}</div>
+      </div>
+    </div>
+    <span class="badge ${enLigne ? 'badge-vert' : 'badge-rouge'}">${enLigne ? 'Online' : 'Offline'}</span>
+  `;
+}
+function rendreStatutServeurComplet(){ /* section statut retirée — widget accueil uniquement */ }
+
+function genererId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function echapper(t){ const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; }
+function formaterDate(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString('fr-FR', { day:'2-digit', month:'short', year:'numeric' }) + ' à ' + d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+}
+function initiales(pseudo){ return (pseudo || '?').slice(0,2).toUpperCase(); }
+function cleUtilisateur(pseudo){ return trouverCleParPseudo(pseudo) || (pseudo || '').toLowerCase(); }
+function getUtilisateur(pseudo){
+  const cle = trouverCleParPseudo(pseudo);
+  return cle ? cache.utilisateurs[cle] : null;
+}
+function getPackVip(pseudo){
+  const vipId = getUtilisateur(pseudo)?.vip;
+  return PACKS_VIP.find(p => p.id === vipId) || null;
+}
+function classePseudoVip(pseudo){ return getPackVip(pseudo) ? 'pseudo-vip' : ''; }
+function getSoldePoints(pseudo = session?.pseudo){
+  if(!pseudo) return 0;
+  if(!cache.boutique) cache.boutique = { points:{}, achats:[], derniersVotes:{} };
+  if(!cache.boutique.points) cache.boutique.points = {};
+  return cache.boutique.points[cleUtilisateur(pseudo)] || 0;
+}
+async function ajouterPoints(montant, raison){
+  if(!session || !montant) return;
+  if(!cache.boutique) cache.boutique = { points:{}, achats:[], derniersVotes:{} };
+  if(!cache.boutique.points) cache.boutique.points = {};
+  const cle = cleUtilisateur(session.pseudo);
+  cache.boutique.points[cle] = (cache.boutique.points[cle] || 0) + montant;
+  await sauver('boutique');
+  rendreZoneCompte();
+  rendreBoutique();
+  console.log(`[Boutique] +${montant} pts (${raison}) pour ${session.pseudo}`);
+}
+async function recompenserVote(){
+  if(!session){ alert("Connecte-toi avant de voter pour recevoir tes points."); return; }
+  if(!cache.boutique.derniersVotes) cache.boutique.derniersVotes = {};
+  const cle = cleUtilisateur(session.pseudo);
+  const dernierVote = cache.boutique.derniersVotes[cle] || 0;
+  const attente = COOLDOWN_VOTE_MS - (Date.now() - dernierVote);
+  if(attente > 0){
+    const heures = Math.ceil(attente / (60 * 60 * 1000));
+    alert(`Tu as déjà reçu les points de vote. Réessaie dans environ ${heures}h.`);
+    return;
+  }
+  cache.boutique.derniersVotes[cle] = Date.now();
+  await ajouterPoints(POINTS_VOTE, 'vote serveur');
+  alert(`Merci pour ton vote ! +${POINTS_VOTE} points ajoutés à ton compte.`);
+}
+
+// Génère le HTML d'un avatar (photo si l'utilisateur en a une, sinon initiales). Réutilisé partout à la place de <span class="avatar">initiales</span>.
+function rendreAvatar(pseudo, classesSupplementaires = '', styleSupplementaire = ''){
+  const u = getUtilisateur(pseudo);
+  const classes = `avatar ${classesSupplementaires}`.trim();
+  const aAccepteReglement = u?.reglementAccepte || false;
+  const badgeReglement = aAccepteReglement ? `<img src="https://get-picto.com/wp-content/uploads/2024/03/logo-certifie-tiktok-png.webp" style="position:absolute; bottom:-2px; right:-2px; width:14px; height:14px; border-radius:50%; border:2px solid var(--fond-0); background:#fff;" alt="Certifié">` : '';
+  
+  if(u && u.photo){
+    return `<span class="${classes}" style="${styleSupplementaire} background-image:url('${u.photo}'); background-size:cover; background-position:center; position:relative;">${badgeReglement}</span>`;
+  }
+  return `<span class="${classes}" style="${styleSupplementaire} position:relative;">${echapper(initiales(pseudo))}${badgeReglement}</span>`;
+}
+async function hacherSimple(texte){ return btoa(texte); }
+
+function ouvrirModale(id){ document.getElementById(id).classList.add('actif'); }
+function fermerModale(id){ document.getElementById(id).classList.remove('actif'); document.querySelectorAll('.erreur-msg').forEach(e=>e.textContent=''); }
+
+function normaliserRole(role) {
+  const r = String(role || '').toLowerCase().trim();
+  const map = {
+    admin: 'administrateur',
+    membre: 'membre',
+    staff: 'staff',
+    'co fondateur': 'co-fondateur',
+    'gerant staff': 'gérant staff',
+    gérant: 'gérant staff',
+    gerant: 'gérant staff',
+    'test moderateur': 'test modérateur',
+    'test administrateur': 'test admin'
+  };
+  return map[r] || r;
+}
+
+function roleCorrespond(roleStocke, roleOption) {
+  return normaliserRole(roleStocke) === normaliserRole(roleOption);
+}
+
+function verifierPermissions() {
+  if(!session) return { estStaff: false, estHauteAdmin: false, estFondateur: false, role: 'Visiteur' };
+  const u = getUtilisateur(session.pseudo);
+  if(!u) return { estStaff: false, estHauteAdmin: false, estFondateur: false, role: 'Membre' };
+
+  const roleLower = (u.role || '').toLowerCase();
+  const staffRoles = [
+    ROLES.FONDATEUR, ROLES.CO_FONDATEUR, ROLES.GERANT, ROLES.GERANT_STAFF,
+    ROLES.ADMINISTRATEUR, ROLES.TEST_ADMIN, ROLES.MODERATEUR, ROLES.TEST_MODERATEUR,
+    ROLES.SUPPORT, ROLES.TEST_SUPPORT, ROLES.STAFF,
+    'admin', 'co fondateur', 'gerant staff', 'gérant staff'
+  ].map(r => r.toLowerCase());
+  const hauteAdminRoles = [
+    ROLES.FONDATEUR, ROLES.CO_FONDATEUR, ROLES.GERANT_STAFF, ROLES.ADMINISTRATEUR,
+    'co fondateur', 'gerant staff', 'gérant staff', 'admin'
+  ].map(r => r.toLowerCase());
+
+  return {
+    estStaff: staffRoles.includes(roleLower),
+    estHauteAdmin: hauteAdminRoles.includes(roleLower),
+    estFondateur: roleLower === ROLES.FONDATEUR.toLowerCase(),
+    role: u.role
+  };
+}
+
+function obtenirBadgeRole(pseudo){
+  const u = getUtilisateur(pseudo);
+  const packVip = getPackVip(pseudo);
+  const badgeVip = packVip ? `<span class="badge badge-or"><img src="${packVip.logo}" alt="${packVip.nom}"> ${packVip.nom}</span>` : '';
+  
+  // Badge warns
+  const nbWarns = obtenirNombreWarns(pseudo);
+  const badgeWarn = nbWarns > 0 ? `<span class="badge badge-rouge" title="${nbWarns} avertissement(s)">⚠️ ${nbWarns}</span>` : '';
+  
+  if(u) {
+    const roleLower = (u.role || '').toLowerCase();
+    // Hide Criminel role from display
+    if (roleLower === ROLES.CRIMINEL.toLowerCase()) return badgeVip + badgeWarn || '<span class="badge badge-gris">👤 Membre</span>';
+    
+    if (roleLower === ROLES.FONDATEUR.toLowerCase()) return `<span class="badge badge-fondateur"><img src="${LOGO_FONDATEUR}" alt="fondateur" style="width:14px;height:14px;vertical-align:-2px;margin-right:3px;"> 👑 Fondateur</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.CO_FONDATEUR.toLowerCase()) return `<span class="badge badge-co-fondateur">🤝 Co-Fondateur</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.GERANT.toLowerCase() || roleLower === ROLES.GERANT_STAFF.toLowerCase() || roleLower === 'gerant staff' || roleLower === 'gérant staff') return `<span class="badge badge-gerant">💼 Gérant Staff</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.ADMINISTRATEUR.toLowerCase()) return `<span class="badge badge-administrateur"><img src="${LOGO_ADMIN}" alt="admin" style="width:14px;height:14px;vertical-align:-2px;margin-right:3px;"> 🛡️ Admin</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.TEST_ADMIN.toLowerCase()) return `<span class="badge badge-test-admin">🛡️ Test Admin</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.MODERATEUR.toLowerCase()) return `<span class="badge badge-modérateur">⚖️ Modérateur</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.TEST_MODERATEUR.toLowerCase()) return `<span class="badge badge-test-moderateur">⚖️ Test Modo</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.SUPPORT.toLowerCase()) return `<span class="badge badge-support">🎫 Support</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.TEST_SUPPORT.toLowerCase()) return `<span class="badge badge-test-support">🎫 Test Support</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.STAFF.toLowerCase()) return `<span class="badge badge-or"><img src="${LOGO_STAFF}" alt="staff"> ⭐ Staff</span>${badgeVip}${badgeWarn}`;
+    
+    // New service roles
+    if (roleLower === ROLES.SAPEURS_POMPIERS.toLowerCase()) return `<span class="badge badge-rouge">🔥 Sapeurs Pompiers</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.POLICE_NATIONALE.toLowerCase()) return `<span class="badge badge-bleu">👮 Police Nationale</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.GENDARMERIE_NATIONALE.toLowerCase()) return `<span class="badge badge-or">🎖️ Gendarmerie Nationale</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.SAMU.toLowerCase()) return `<span class="badge badge-vert">🚑 SAMU</span>${badgeVip}${badgeWarn}`;
+    if (roleLower === ROLES.BUS.toLowerCase()) return `<span class="badge badge-gris">🚌 Bus</span>${badgeVip}${badgeWarn}`;
+  }
+  return badgeVip + badgeWarn || '<span class="badge badge-gris">👤 Membre</span>';
+}
+
+function obtenirNombreWarns(pseudo) {
+  const cle = cleUtilisateur(pseudo);
+  return (cache.warns[cle] || []).length;
+}
+
+async function ajouterWarn(ciblePseudo, motif) {
+  if (!exigerConnexion() || !verifierPermissions().estStaff) return;
+  if (!motif || !ciblePseudo) {
+    alert('Veuillez spécifier un motif et un utilisateur.');
+    return;
+  }
+  
+  try {
+    const reponse = await fetch(`${SERVEUR_URL}/api/warns/ajouter`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pseudo: session.pseudo, ciblePseudo, motif })
+    });
+    
+    if (!reponse.ok) {
+      const err = await reponse.json().catch(() => ({}));
+      alert(err.error || 'Impossible d\'ajouter l\'avertissement.');
+      return;
+    }
+    
+    await chargerTout();
+    rafraichirTout();
+    alert(`Avertissement ajouté à ${ciblePseudo}.`);
+  } catch (e) {
+    alert('Erreur réseau.');
+  }
+}
+
+async function retirerWarn(ciblePseudo, warnId = null) {
+  if (!exigerConnexion() || !verifierPermissions().estStaff) return;
+  if (!ciblePseudo) return;
+  
+  if (!confirm('Retirer cet avertissement ?')) return;
+  
+  try {
+    const reponse = await fetch(`${SERVEUR_URL}/api/warns/retirer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pseudo: session.pseudo, ciblePseudo, warnId })
+    });
+    
+    if (!reponse.ok) {
+      const err = await reponse.json().catch(() => ({}));
+      alert(err.error || 'Impossible de retirer l\'avertissement.');
+      return;
+    }
+    
+    await chargerTout();
+    rafraichirTout();
+    afficherWarns(ciblePseudo);
+  } catch (e) {
+    alert('Erreur réseau.');
+  }
+}
+
+function ouvrirModaleWarn(pseudo) {
+  document.getElementById('warn-pseudo').value = pseudo;
+  document.getElementById('warn-motif').value = '';
+  document.getElementById('warn-erreur').textContent = '';
+  ouvrirModale('voile-warn');
+}
+
+async function confirmerWarn() {
+  const pseudo = document.getElementById('warn-pseudo').value.trim();
+  const motif = document.getElementById('warn-motif').value.trim();
+  const erreur = document.getElementById('warn-erreur');
+  
+  if (!motif) {
+    erreur.textContent = 'Veuillez spécifier un motif.';
+    return;
+  }
+  
+  await ajouterWarn(pseudo, motif);
+  fermerModale('voile-warn');
+}
+
+function afficherWarns(pseudo) {
+  const cle = cleUtilisateur(pseudo);
+  const warns = cache.warns[cle] || [];
+  
+  document.getElementById('warns-liste-pseudo').textContent = `Avertissements de ${pseudo}`;
+  
+  const contenu = document.getElementById('warns-liste-contenu');
+  
+  if (warns.length === 0) {
+    contenu.innerHTML = '<div class="liste-vide">Aucun avertissement pour ce membre.</div>';
+  } else {
+    contenu.innerHTML = warns.map((w, idx) => `
+      <div class="fil-post" style="border-left:3px solid var(--rouge); padding-left:12px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:8px;">
+          <div>
+            <div style="font-size:13px; color:var(--texte-2); margin-bottom:4px;">
+              Par <strong>${echapper(w.staff)}</strong> · ${formaterDate(w.date)}
+            </div>
+            <div style="font-size:14px; color:var(--texte-1);">${echapper(w.motif)}</div>
+          </div>
+          ${verifierPermissions().estStaff ? `
+            <button class="btn btn-danger btn-petit" onclick="retirerWarn('${echapper(pseudo)}', '${w.id}')">❌</button>
+          ` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+  
+  ouvrirModale('voile-warns-liste');
+}
+
+async function inscrireUtilisateur(){
+  const pseudo = document.getElementById('in-pseudo').value.trim();
+  const mdp = document.getElementById('in-mdp').value;
+  const err = document.getElementById('in-erreur');
+  
+  if(pseudo.length < 3){ err.textContent = 'Le pseudo doit contenir au moins 3 caractères.'; return; }
+  if(mdp.length < 6){ err.textContent = 'Le mot de passe doit contenir au moins 6 caractères.'; return; }
+  
+  const clePseudo = trouverCleParPseudo(pseudo);
+  if (clePseudo && cache.utilisateurs[clePseudo]){ err.textContent = 'Ce pseudo est déjà pris.'; return; }
+  
+  const hash = await hacherSimple(mdp);
+  const role = Object.keys(cache.utilisateurs).length === 0 ? ROLES.FONDATEUR : ROLES.MEMBRE;
+  const cleEnregistrement = pseudo.toLowerCase();
+  
+  cache.utilisateurs[cleEnregistrement] = { pseudo, hash, role };
+  await sauver('utilisateurs');
+  
+  session = { pseudo, role };
+  localStorage.setItem('cote_azur_session', JSON.stringify(session));
+  fermerModale('voile-inscription');
+  await chargerTout();
+  rafraichirTout();
+  envoyerPresenceSocket();
+}
+
+async function connecterUtilisateur(){
+  const pseudo = document.getElementById('co-pseudo').value.trim();
+  const mdp = document.getElementById('co-mdp').value;
+  const resterConnecte = document.getElementById('co-rester').checked;
+  const err = document.getElementById('co-erreur');
+  
+  const cle = trouverCleParPseudo(pseudo);
+  const u = cle ? cache.utilisateurs[cle] : null;
+  if(!u){ err.textContent = 'Aucun compte avec ce pseudo.'; return; }
+  
+  const hash = await hacherSimple(mdp);
+  if(hash !== u.hash){ err.textContent = 'Mot de passe incorrect.'; return; }
+  
+  session = { pseudo: u.pseudo, role: u.role };
+  
+  // Sync rule acceptance from localStorage to server
+  const aAccepteLocal = localStorage.getItem('reglement_accepte');
+  const dateAcceptationLocal = localStorage.getItem('reglement_date');
+  const reglementVersion = '2024-11-05';
+  
+  if (aAccepteLocal === 'true' && dateAcceptationLocal === reglementVersion) {
+    if (!u.reglementAccepte || u.reglementDate !== reglementVersion) {
+      u.reglementAccepte = true;
+      u.reglementDate = reglementVersion;
+      await sauver('utilisateurs');
+    }
+  }
+  
+  if(resterConnecte) {
+    localStorage.setItem('cote_azur_session', JSON.stringify(session));
+  } else {
+    localStorage.removeItem('cote_azur_session');
+  }
+  
+  fermerModale('voile-connexion');
+  document.getElementById('co-rester').checked = false;
+  await chargerTout();
+  rafraichirTout();
+  envoyerPresenceSocket();
+}
+
+function deconnecter(){ 
+  session = null; 
+  localStorage.removeItem('cote_azur_session');
+  envoyerPresenceSocket();
+  changerVue('accueil');
+  rafraichirTout(); 
+}
+
+function exigerConnexion(){ if(!session){ ouvrirModale('voile-connexion'); return false; } return true; }
+
+let photoProfilEnAttente = null; // base64 compressé temporaire, avant validation du formulaire
+
+function ouvrirModaleProfil(){
+  if(!exigerConnexion()) return;
+  const cle = session.pseudo.toLowerCase();
+  const u = cache.utilisateurs[cle];
+  photoProfilEnAttente = u?.photo || null;
+
+  document.getElementById('pr-pseudo').value = session.pseudo;
+  document.getElementById('pr-erreur').textContent = '';
+  document.getElementById('pr-photo-fichier').value = '';
+
+  const apercu = document.getElementById('pr-avatar-apercu');
+  if(u?.photo){
+    apercu.style.backgroundImage = `url('${u.photo}')`;
+    apercu.style.backgroundSize = 'cover';
+    apercu.style.backgroundPosition = 'center';
+    apercu.textContent = '';
+  } else {
+    apercu.style.backgroundImage = '';
+    apercu.textContent = initiales(session.pseudo);
+  }
+
+  ouvrirModale('voile-profil');
+}
+
+function previsualiserPhotoProfil(evenement){
+  const fichier = evenement.target.files[0];
+  if(!fichier) return;
+  const err = document.getElementById('pr-erreur');
+  err.textContent = '';
+
+  if(!fichier.type.startsWith('image/')){ err.textContent = 'Le fichier doit être une image.'; return; }
+
+  const image = new Image();
+  const lecteur = new FileReader();
+  lecteur.onload = (e) => {
+    image.onload = () => {
+      // Redimensionnement + compression pour limiter la taille stockée dans donnees.json
+      const tailleMax = 256;
+      let { width, height } = image;
+      if(width > height){ if(width > tailleMax){ height *= tailleMax / width; width = tailleMax; } }
+      else { if(height > tailleMax){ width *= tailleMax / height; height = tailleMax; } }
+
+      const toile = document.createElement('canvas');
+      toile.width = width; toile.height = height;
+      const ctx = toile.getContext('2d');
+      ctx.drawImage(image, 0, 0, width, height);
+
+      const base64Compresse = toile.toDataURL('image/jpeg', 0.75);
+      photoProfilEnAttente = base64Compresse;
+
+      const apercu = document.getElementById('pr-avatar-apercu');
+      apercu.style.backgroundImage = `url('${base64Compresse}')`;
+      apercu.style.backgroundSize = 'cover';
+      apercu.style.backgroundPosition = 'center';
+      apercu.textContent = '';
+    };
+    image.src = e.target.result;
+  };
+  lecteur.readAsDataURL(fichier);
+}
+
+async function enregistrerProfil(){
+  const err = document.getElementById('pr-erreur');
+  err.textContent = '';
+  const ancienPseudo = session.pseudo;
+  const ancienneCle = ancienPseudo.toLowerCase();
+  const nouveauPseudo = document.getElementById('pr-pseudo').value.trim();
+  const nouvelleCle = nouveauPseudo.toLowerCase();
+
+  if(nouveauPseudo.length < 3){ err.textContent = 'Le pseudo doit contenir au moins 3 caractères.'; return; }
+  if(nouvelleCle !== ancienneCle && cache.utilisateurs[nouvelleCle]){ err.textContent = 'Ce pseudo est déjà pris.'; return; }
+
+  const renommage = nouvelleCle !== ancienneCle;
+
+  if(renommage){
+    // 1. Déplacer l'entrée utilisateur vers la nouvelle clé
+    const donneesUser = { ...cache.utilisateurs[ancienneCle], pseudo: nouveauPseudo, photo: photoProfilEnAttente || cache.utilisateurs[ancienneCle].photo };
+    delete cache.utilisateurs[ancienneCle];
+    cache.utilisateurs[nouvelleCle] = donneesUser;
+
+    // 2. Migrer les notifications
+    if(cache.notifications && cache.notifications[ancienneCle]){
+      cache.notifications[nouvelleCle] = cache.notifications[ancienneCle];
+      delete cache.notifications[ancienneCle];
+    }
+
+    await sauver('utilisateurs');
+    const remplacerAuteur = (item) => { if(item.auteur === ancienPseudo) item.auteur = nouveauPseudo; };
+    cache.annonces.forEach(remplacerAuteur);
+    cache.annoncesEntreprise.forEach(remplacerAuteur);
+    cache.discussions.forEach(remplacerAuteur);
+    cache.discussionsRP.forEach(remplacerAuteur);
+    cache.candidatures.forEach(remplacerAuteur);
+    cache.factions.forEach(remplacerAuteur);
+    cache.tickets.forEach(t => { remplacerAuteur(t); (t.reponses || []).forEach(remplacerAuteur); });
+
+    await sauver('utilisateurs');
+    await sauver('notifications');
+    await sauver('annonces');
+    await sauver('annoncesEntreprise');
+    await sauver('discussions');
+    await sauver('discussionsRP');
+    await sauver('candidatures');
+    await sauver('factions');
+    await sauver('tickets');
+
+    session = { pseudo: nouveauPseudo, role: donneesUser.role };
+  } else {
+    // Juste la photo qui change, pas de renommage
+    cache.utilisateurs[ancienneCle].photo = photoProfilEnAttente;
+    await sauver('utilisateurs');
+  }
+
+  if(localStorage.getItem('cote_azur_session')) localStorage.setItem('cote_azur_session', JSON.stringify(session));
+
+  fermerModale('voile-profil');
+  await chargerTout();
+  rafraichirTout();
+}
+
+async function supprimerCompte() {
+  if (!confirm('⚠️ Attention : Cette action est irréversible !\n\nÊtes-vous sûr de vouloir supprimer votre compte ?\n\nToutes vos données seront perdues définitivement.')) {
+    return;
+  }
+  
+  if (!confirm('Dernière confirmation : Supprimer définitivement votre compte ?')) {
+    return;
+  }
+  
+  const cle = session.pseudo.toLowerCase();
+  
+  // Delete user data
+  delete cache.utilisateurs[cle];
+  
+  // Delete user's notifications
+  if (cache.notifications[cle]) {
+    delete cache.notifications[cle];
+  }
+  
+  // Delete user's warns
+  if (cache.warns[cle]) {
+    delete cache.warns[cle];
+  }
+  
+  // Delete user's boutique points
+  if (cache.boutique.points[cle]) {
+    delete cache.boutique.points[cle];
+  }
+  
+  // Save all changes
+  await sauver('utilisateurs');
+  await sauver('notifications');
+  await sauver('warns');
+  await sauver('boutique');
+  
+  // Logout
+  session = null;
+  localStorage.removeItem('cote_azur_session');
+  localStorage.removeItem('reglement_accepte');
+  localStorage.removeItem('reglement_date');
+  
+  fermerModale('voile-profil');
+  
+  alert('Votre compte a été supprimé avec succès.');
+  
+  await chargerTout();
+  rafraichirTout();
+  changerVue('accueil');
+}
+
+function rendreZoneCompte(){
+  const zone = document.getElementById('zone-compte');
+  const ongletStaff = document.getElementById('onglet-staff');
+  const perm = verifierPermissions();
+  if (ongletStaff) ongletStaff.style.display = perm.estStaff ? 'inline-flex' : 'none';
+
+  if(session){
+    const solde = getSoldePoints(session.pseudo);
+    const nbMessagesNonLus = compterMessagesNonLus();
+    const nbNotifs = compterNotificationsNonLues();
+    const badgeMsg = nbMessagesNonLus > 0 ? `<span class="badge-notif">${nbMessagesNonLus}</span>` : '';
+    const badgeNotif = nbNotifs > 0 ? `<span class="badge-notif">${nbNotifs}</span>` : '';
+    const hasNotif = nbMessagesNonLus > 0 ? 'has-notification' : '';
+
+    zone.innerHTML = `
+      <button class="btn-notifications" onclick="toggleNotifications()" title="Notifications">${badgeNotif || '🔔'}</button>
+      <button class="btn-messagerie ${hasNotif}" onclick="toggleMessagerie()" title="Messages">
+        💬
+        ${badgeMsg}
+      </button>
+      <button class="solde-points" onclick="changerVue('boutique')" title="Ouvrir la boutique">⭐ ${solde} pts</button>
+      <div class="session-pill">
+        ${rendreAvatar(session.pseudo, '', 'width:24px;height:24px;font-size:11px;')}
+        <span class="${classePseudoVip(session.pseudo)}">${echapper(session.pseudo)}</span>
+        ${obtenirBadgeRole(session.pseudo)}
+      </div>
+      <button class="btn btn-discret btn-petit" onclick="ouvrirModaleProfil()">✏️ Profil</button>
+      <button class="btn btn-discret btn-petit" onclick="deconnecter()">Déconnexion</button>
+    `;
+  } else {
+    zone.innerHTML = `
+      <button class="btn btn-discret" onclick="ouvrirModale('voile-connexion')">Connexion</button>
+      <button class="btn btn-plein" onclick="ouvrirModale('voile-inscription')">Inscription</button>
+    `;
+  }
+}
+
+function changerVue(nom){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+  
+  const vueCible = document.getElementById('vue-' + nom);
+  if (vueCible) vueCible.classList.add('active');
+  
+  document.querySelectorAll('.nav-link[data-vue="'+nom+'"]').forEach(b=>b.classList.add('active'));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('zone-nav').addEventListener('click', (e) => {
+  const btn = e.target.closest('.nav-link');
+  if(btn) changerVue(btn.dataset.vue);
+});
+document.querySelectorAll('.tuile-section').forEach(t => {
+  t.addEventListener('click', () => changerVue(t.dataset.vue));
+});
+
+function rendreStats(){
+  document.getElementById('stat-membres').textContent = Object.keys(cache.utilisateurs || {}).length;
+  document.getElementById('stat-sujets').textContent = cache.annonces.length + cache.annoncesEntreprise.length + cache.discussions.length + cache.discussionsRP.length;
+  document.getElementById('stat-factions').textContent = cache.factions.length;
+  const statEnLigne = document.getElementById('stat-en-ligne');
+  if (statEnLigne) statEnLigne.textContent = listePresence.length;
+}
+
+function rendreBoutique(){
+  const zone = document.getElementById('liste-boutique');
+  const soldeZone = document.getElementById('solde-points-boutique');
+  if(!zone) return;
+  const solde = getSoldePoints();
+  if(soldeZone) soldeZone.textContent = `${solde} pts`;
+  if(!session){
+    zone.innerHTML = '<div class="card card-pad liste-vide" style="grid-column:1/-1;">Connecte-toi pour voir ton solde et acheter un grade VIP.</div>';
+    return;
+  }
+  const vipActuel = getUtilisateur(session.pseudo)?.vip || '';
+  const vipExp = getUtilisateur(session.pseudo)?.vipExpiration;
+  const rangActuel = PACKS_VIP.findIndex(p => p.id === vipActuel);
+  zone.innerHTML = PACKS_VIP.map((pack, index) => {
+    const dejaPossede = vipActuel === pack.id;
+    const enAttente = (cache.boutique?.commandes || []).some(
+      c => c.pseudo === session.pseudo && c.pack === pack.id && c.statut === 'en_attente'
+    );
+    const gradeSuperieur = rangActuel > index;
+    const assez = solde >= pack.prix;
+    const boutonTexte = dejaPossede ? 'Déjà actif' : (enAttente ? 'En attente staff' : (gradeSuperieur ? 'Grade inférieur' : `Demander ${pack.nom}`));
+    const bloque = dejaPossede || enAttente || gradeSuperieur || !assez;
+    const expHtml = dejaPossede && vipExp ? `<div class="duree-vip-badge">⏳ Expire le ${formaterDate(vipExp).split(' à ')[0]}</div>` : '';
+    return `
+      <div class="card pack-vip ${pack.id === 'ultra-vip' ? 'entete-ultra' : ''}">
+        <div class="pack-vip-top">
+          <img class="pack-vip-logo" src="${pack.logo}" alt="${pack.nom}">
+          <div>
+            <h3>${pack.nom}</h3>
+            <div class="prix-pack">${pack.prix.toLocaleString('fr-FR')} pts</div>
+            <span class="duree-vip-badge" style="margin-top:6px;">📅 ${pack.duree}</span>
+          </div>
+        </div>
+        <ul class="avantages-pack">${pack.avantages.map(a => `<li>${echapper(a)}</li>`).join('')}</ul>
+        ${expHtml}
+        <button class="btn btn-plein" ${bloque ? 'disabled style="opacity:.55; cursor:not-allowed;"' : ''} onclick="acheterPackVip('${pack.id}')">${boutonTexte}</button>
+        ${!assez && !dejaPossede && !gradeSuperieur ? `<div style="font-size:12px; color:var(--texte-3);">Il manque ${(pack.prix - solde).toLocaleString('fr-FR')} pts.</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+async function acheterPackVip(packId){
+  if(!exigerConnexion()) return;
+  const pack = PACKS_VIP.find(p => p.id === packId);
+  if(!pack) return;
+  const cle = trouverCleParPseudo(session.pseudo) || cleUtilisateur(session.pseudo);
+  const solde = getSoldePoints(session.pseudo);
+  const vipActuel = cache.utilisateurs[cle]?.vip || '';
+  const rangActuel = PACKS_VIP.findIndex(p => p.id === vipActuel);
+  const rangPack = PACKS_VIP.findIndex(p => p.id === packId);
+  if(vipActuel === packId){ alert("Tu as déjà ce grade VIP."); return; }
+  if(rangActuel > rangPack){ alert("Tu possèdes déjà un grade supérieur."); return; }
+  if(solde < pack.prix){ alert(`Points insuffisants. Il te manque ${pack.prix - solde} pts.`); return; }
+
+  if (!cache.boutique.commandes) cache.boutique.commandes = [];
+  const dejaEnAttente = cache.boutique.commandes.some(
+    c => (c.cle === cle || c.pseudo === session.pseudo) && c.pack === packId && c.statut === 'en_attente'
+  );
+  if (dejaEnAttente) { alert('Tu as déjà une demande en attente pour ce grade.'); return; }
+
+  if(!confirm(`Envoyer une demande d'achat ${pack.nom} pour ${pack.prix.toLocaleString('fr-FR')} points ?\n\nLe staff validera ta commande avant activation.`)) return;
+
+  cache.boutique.points[cle] = solde - pack.prix;
+  cache.boutique.commandes.unshift({
+    id: genererId(),
+    pseudo: session.pseudo,
+    cle,
+    pack: pack.id,
+    packNom: pack.nom,
+    prix: pack.prix,
+    statut: 'en_attente',
+    date: new Date().toISOString()
+  });
+  if(!cache.boutique.achats) cache.boutique.achats = [];
+  cache.boutique.achats.unshift({ id: genererId(), pseudo: session.pseudo, pack: pack.id, prix: pack.prix, duree: '1 mois', statut: 'en_attente', date: new Date().toISOString() });
+
+  await creerNotification(cle, {
+    type: 'boutique_demande',
+    auteur: 'Boutique',
+    message: `📦 Demande ${pack.nom} envoyée au staff (${pack.prix} pts débités). Tu seras notifié à la validation.`,
+    contexte: 'Boutique'
+  });
+
+  await sauver('utilisateurs');
+  await sauver('boutique');
+  await chargerTout();
+  rafraichirTout();
+  jouerSonNotification();
+  alert(`📦 Demande envoyée ! Le staff va valider ton achat ${pack.nom}.`);
+}
+
+function rendreFormulaireAnnonce(){
+  const zone = document.getElementById('zone-formulaire-annonce');
+  if(session && verifierPermissions().estStaff){
+    zone.innerHTML = `
+      <h3 style="font-size:15px; margin-bottom:12px; display:inline-flex; align-items:center; gap:8px;">Publier une annonce officielle</h3>
+      <div class="champ"><label for="an-titre">Titre</label><input id="an-titre" type="text" placeholder="Titre de l'annonce"></div>
+      <div class="champ"><label for="an-corps">Contenu</label><textarea id="an-corps" placeholder="Détails de l'annonce..."></textarea></div>
+      <button class="btn btn-plein" onclick="publierAnnonce()">Publier</button>
+    `;
+  } else {
+    zone.innerHTML = `<p style="color:var(--texte-2); font-size:13px; margin:0;">Seul le staff authentifié peut publier des annonces officielles.</p>`;
+  }
+}
+async function publierAnnonce(){
+  if(!exigerConnexion()) return;
+  const titre = document.getElementById('an-titre').value.trim();
+  const corps = document.getElementById('an-corps').value.trim();
+  if(!titre || !corps) return;
+  cache.annonces.unshift({ id: genererId(), titre, corps, auteur: session.pseudo, date: new Date().toISOString() });
+  await sauver('annonces');
+  await traiterMentionsDansMessage(corps, 'Annonce');
+  await ajouterPoints(POINTS_MESSAGE, 'annonce');
+  rendreAnnonces(); rendreStats();
+}
+function rendreAnnonces(){
+  const zone = document.getElementById('liste-annonces');
+  if(!cache.annonces.length){ zone.innerHTML = '<div class="liste-vide">Aucune annonce pour le moment.</div>'; return; }
+  
+  const perm = verifierPermissions();
+  zone.innerHTML = cache.annonces.map((a, idx) => `
+    <div class="fil-post">
+      <div class="post-entete">
+        ${rendreAvatar(a.auteur)}
+        <span class="post-auteur ${classePseudoVip(a.auteur)}">${echapper(a.auteur)}</span>
+        ${obtenirBadgeRole(a.auteur)}
+        <span class="post-date">${formaterDate(a.date)}</span>
+      </div>
+      <div class="post-titre">${echapper(a.titre)}</div>
+      <div class="post-corps">${formaterTexteAvecMentions(a.corps)}</div>
+      ${rendreReactions('annonces', a)}
+      <div class="post-pied">
+        ${session && session.pseudo !== a.auteur ? `<button class="btn btn-discret btn-petit" onclick="ouvrirDiscussion('${a.auteur}'); toggleMessagerie()">💬 Message privé</button>` : ''}
+        ${perm.estStaff ? `<button class="btn btn-danger btn-petit" onclick="supprimerElement('annonces', ${idx})">Supprimer</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function rendreFormulaireAnnonceEntreprise(){
+  const zone = document.getElementById('zone-formulaire-annonce-entreprise');
+  if(session){
+    zone.innerHTML = `
+      <h3 style="font-size:15px; margin-bottom:12px;">Promouvoir mon entreprise</h3>
+      <div class="champ"><label for="ae-nom">Nom de l'entreprise / faction</label><input id="ae-nom" type="text" placeholder="Ex: ChronoDrive, Garage Riviera..."></div>
+      <div class="champ"><label for="ae-titre">Titre de l'annonce</label><input id="ae-titre" type="text" placeholder="Ex: Recrutement, promotion, ouverture..."></div>
+      <div class="champ"><label for="ae-corps">Contenu</label><textarea id="ae-corps" placeholder="Détails de l'annonce..."></textarea></div>
+      <button class="btn btn-plein" onclick="publierAnnonceEntreprise()">Publier</button>
+    `;
+  } else {
+    zone.innerHTML = `<p style="color:var(--texte-2); font-size:13px; margin:0;">Connecte-toi pour promouvoir ton entreprise ou ta faction RP.</p>`;
+  }
+}
+async function publierAnnonceEntreprise(){
+  if(!exigerConnexion()) return;
+  const nomEntreprise = document.getElementById('ae-nom').value.trim();
+  const titre = document.getElementById('ae-titre').value.trim();
+  const corps = document.getElementById('ae-corps').value.trim();
+  if(!nomEntreprise || !titre || !corps) return;
+  cache.annoncesEntreprise.unshift({ id: genererId(), nomEntreprise, titre, corps, auteur: session.pseudo, date: new Date().toISOString() });
+  await sauver('annoncesEntreprise');
+  await ajouterPoints(POINTS_MESSAGE, 'annonce entreprise');
+  document.getElementById('ae-nom').value = '';
+  document.getElementById('ae-titre').value = '';
+  document.getElementById('ae-corps').value = '';
+  rendreAnnoncesEntreprise(); rendreStats();
+}
+function rendreAnnoncesEntreprise(){
+  const zone = document.getElementById('liste-annonces-entreprise');
+  if(!cache.annoncesEntreprise.length){ zone.innerHTML = '<div class="liste-vide">Aucune annonce d\'entreprise pour le moment.</div>'; return; }
+
+  const perm = verifierPermissions();
+  zone.innerHTML = cache.annoncesEntreprise.map((a, idx) => `
+    <div class="fil-post">
+      <div class="post-entete">
+        ${rendreAvatar(a.auteur)}
+        <span class="post-auteur ${classePseudoVip(a.auteur)}">${echapper(a.auteur)}</span>
+        ${obtenirBadgeRole(a.auteur)}
+        <span class="badge badge-bleu">🏢 ${echapper(a.nomEntreprise)}</span>
+        <span class="post-date">${formaterDate(a.date)}</span>
+      </div>
+      <div class="post-titre">${echapper(a.titre)}</div>
+      <div class="post-corps">${formaterTexteAvecMentions(a.corps)}</div>
+      ${rendreReactions('annoncesEntreprise', a)}
+      <div class="post-pied">
+        ${session && session.pseudo !== a.auteur ? `<button class="btn btn-discret btn-petit" onclick="ouvrirDiscussion('${a.auteur}'); toggleMessagerie()">💬 Message privé</button>` : ''}
+        ${(perm.estStaff || (session && session.pseudo === a.auteur)) ? `<button class="btn btn-danger btn-petit" onclick="supprimerElement('annoncesEntreprise', ${idx})">Supprimer</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function rendreFormulaireDiscussion(){
+  const zone = document.getElementById('zone-formulaire-discussion');
+  if(session){
+    zone.innerHTML = `
+      <h3 style="font-size:15px; margin-bottom:12px;">Ouvrir un sujet</h3>
+      <div class="champ"><label for="di-titre">Titre</label><input id="di-titre" type="text" placeholder="De quoi veux-tu parler ?"></div>
+      <div class="champ"><label for="di-corps">Message</label><textarea id="di-corps" placeholder="Ton message..."></textarea></div>
+      <button class="btn btn-plein" onclick="publierDiscussion()">Publier le sujet</button>
+    `;
+  } else {
+    zone.innerHTML = `<p style="color:var(--texte-2); font-size:13px; margin:0;">Connecte-toi pour créer un sujet de discussion.</p>`;
+  }
+}
+async function publierDiscussion(){
+  if(!exigerConnexion()) return;
+  const titre = document.getElementById('di-titre').value.trim();
+  const corps = document.getElementById('di-corps').value.trim();
+  if(!titre || !corps) return;
+  cache.discussions.unshift({ id: genererId(), titre, corps, auteur: session.pseudo, date: new Date().toISOString() });
+  await sauver('discussions');
+  await traiterMentionsDansMessage(corps, 'Discussion');
+  await ajouterPoints(POINTS_MESSAGE, 'discussion');
+  rendreDiscussions(); rendreStats();
+}
+function rendreDiscussions(){
+  const zone = document.getElementById('liste-discussions');
+  if(!cache.discussions.length){ zone.innerHTML = '<div class="liste-vide">Aucun sujet pour le moment.</div>'; return; }
+  
+  const perm = verifierPermissions();
+  zone.innerHTML = cache.discussions.map((d, idx) => `
+    <div class="fil-post">
+      <div class="post-entete">
+        ${rendreAvatar(d.auteur)}
+        <span class="post-auteur ${classePseudoVip(d.auteur)}">${echapper(d.auteur)}</span>
+        ${obtenirBadgeRole(d.auteur)}
+        <span class="post-date">${formaterDate(d.date)}</span>
+      </div>
+      <div class="post-titre">${echapper(d.titre)}</div>
+      <div class="post-corps">${formaterTexteAvecMentions(d.corps)}</div>
+      ${rendreReactions('discussions', d)}
+      <div class="post-pied">
+        ${session && session.pseudo !== d.auteur ? `<button class="btn btn-discret btn-petit" onclick="ouvrirDiscussion('${d.auteur}'); toggleMessagerie()">💬 Message privé</button>` : ''}
+        ${perm.estStaff ? `<button class="btn btn-danger btn-petit" onclick="supprimerElement('discussions', ${idx})">Supprimer</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function rendreFormulaireDiscussionRP(){
+  const zone = document.getElementById('zone-formulaire-discussion-rp');
+  if(session){
+    zone.innerHTML = `
+      <h3 style="font-size:15px; margin-bottom:12px;">Ouvrir une scène RP</h3>
+      <div class="champ"><label for="drp-titre">Titre</label><input id="drp-titre" type="text" placeholder="Nom de la scène ou du sujet RP"></div>
+      <div class="champ"><label for="drp-corps">Message</label><textarea id="drp-corps" placeholder="Ton message RP..."></textarea></div>
+      <button class="btn btn-plein" onclick="publierDiscussionRP()">Publier le sujet</button>
+    `;
+  } else {
+    zone.innerHTML = `<p style="color:var(--texte-2); font-size:13px; margin:0;">Connecte-toi pour créer un sujet de discussion RP.</p>`;
+  }
+}
+async function publierDiscussionRP(){
+  if(!exigerConnexion()) return;
+  const titre = document.getElementById('drp-titre').value.trim();
+  const corps = document.getElementById('drp-corps').value.trim();
+  if(!titre || !corps) return;
+  cache.discussionsRP.unshift({ id: genererId(), titre, corps, auteur: session.pseudo, date: new Date().toISOString() });
+  await sauver('discussionsRP');
+  await ajouterPoints(POINTS_MESSAGE, 'discussion rp');
+  rendreDiscussionsRP(); rendreStats();
+}
+function rendreDiscussionsRP(){
+  const zone = document.getElementById('liste-discussions-rp');
+  if(!cache.discussionsRP.length){ zone.innerHTML = '<div class="liste-vide">Aucune discussion RP pour le moment.</div>'; return; }
+
+  const perm = verifierPermissions();
+  zone.innerHTML = cache.discussionsRP.map((d, idx) => `
+    <div class="fil-post">
+      <div class="post-entete">
+        ${rendreAvatar(d.auteur)}
+        <span class="post-auteur ${classePseudoVip(d.auteur)}">${echapper(d.auteur)}</span>
+        ${obtenirBadgeRole(d.auteur)}
+        <span class="badge badge-bleu">🎭 RP</span>
+        <span class="post-date">${formaterDate(d.date)}</span>
+      </div>
+      <div class="post-titre">${echapper(d.titre)}</div>
+      <div class="post-corps">${formaterTexteAvecMentions(d.corps)}</div>
+      ${rendreReactions('discussionsRP', d)}
+      <div class="post-pied">
+        ${session && session.pseudo !== d.auteur ? `<button class="btn btn-discret btn-petit" onclick="ouvrirDiscussion('${d.auteur}'); toggleMessagerie()">💬 Message privé</button>` : ''}
+        ${perm.estStaff ? `<button class="btn btn-danger btn-petit" onclick="supprimerElement('discussionsRP', ${idx})">Supprimer</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function rendreFormulaireCandidature(){
+  const zone = document.getElementById('zone-formulaire-candidature');
+  if(session){
+    zone.innerHTML = `
+      <h3 style="font-size:15px; margin-bottom:12px;">Déposer une candidature Whitelist</h3>
+      <div class="champ"><label for="ca-nom">Nom du personnage</label><input id="ca-nom" type="text" placeholder="Prénom Nom"></div>
+      <div class="champ"><label for="ca-histoire">Histoire du personnage</label><textarea id="ca-histoire" placeholder="Présente le background..."></textarea></div>
+      <button class="btn btn-plein" onclick="publierCandidature()">Envoyer le dossier</button>
+    `;
+  } else {
+    zone.innerHTML = `<p style="color:var(--texte-2); font-size:13px; margin:0;">Connecte-toi pour déposer une candidature.</p>`;
+  }
+}
+async function publierCandidature(){
+  if(!exigerConnexion()) return;
+  const nom = document.getElementById('ca-nom').value.trim();
+  const histoire = document.getElementById('ca-histoire').value.trim();
+  if(!nom || !histoire) return;
+  cache.candidatures.unshift({ id: genererId(), nom, histoire, auteur: session.pseudo, statut: 'en_attente', date: new Date().toISOString(), reponses: [] });
+  await sauver('candidatures');
+  await ajouterPoints(POINTS_MESSAGE, 'candidature');
+  rendreCandidatures();
+}
+function badgeStatut(statut){
+  if(statut === 'acceptee') return '<span class="badge badge-vert">✅ acceptée</span>';
+  if(statut === 'refusee') return '<span class="badge badge-rouge">❌ refusée</span>';
+  return '<span class="badge badge-bleu">⏳ en attente</span>';
+}
+function rendreFilReponsesCandidature(c){
+  const reponses = c.reponses || [];
+  if(!reponses.length) return '';
+  return `
+    <div class="fil-reponses-ticket">
+      ${reponses.map(r => `
+        <div class="reponse-ticket ${r.estStaff ? 'de-staff' : 'de-membre'}">
+          ${rendreAvatar(r.auteur)}
+          <div class="reponse-corps">
+            <div class="reponse-entete">
+              <span class="auteur ${classePseudoVip(r.auteur)}">${echapper(r.auteur)}</span>
+              ${obtenirBadgeRole(r.auteur)}
+              <span class="date">${formaterDate(r.date)}</span>
+            </div>
+            <div class="reponse-texte">${echapper(r.message)}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function rendreCandidatures(){
+  const zone = document.getElementById('liste-candidatures-perso');
+  if(!session){ zone.innerHTML = '<div class="liste-vide">Connectez-vous pour voir les candidatures.</div>'; return; }
+  
+  const perm = verifierPermissions();
+  const monFil = cache.candidatures.filter(c => c.auteur === session.pseudo || perm.estStaff);
+  if(!monFil.length){ zone.innerHTML = '<div class="liste-vide">Aucune candidature disponible.</div>'; return; }
+  
+  zone.innerHTML = monFil.map(c => {
+    const indexGlobal = cache.candidatures.findIndex(orig => orig.id === c.id);
+    const estAuteur = c.auteur === session.pseudo;
+    const candidatureCloturee = c.statut === 'acceptee' || c.statut === 'refusee';
+
+    let boutonsMod = '';
+    if (perm.estStaff) {
+      boutonsMod = `
+        <div class="post-pied">
+          <button class="btn btn-petit" style="background:rgba(52,211,153,0.2);color:var(--vert);" onclick="modifierStatutElement('candidatures', ${indexGlobal}, 'acceptee')">✅ Accepter</button>
+          <button class="btn btn-petit" style="background:rgba(241,103,90,0.2);color:var(--rouge);" onclick="modifierStatutElement('candidatures', ${indexGlobal}, 'refusee')">❌ Refuser</button>
+          ${perm.estFondateur ? `<button class="btn btn-petit" onclick="modifierStatutElement('candidatures', ${indexGlobal}, 'en_attente')">↩️ Remettre en attente</button>` : ''}
+          <button class="btn btn-danger btn-petit" style="margin-left:auto;" onclick="supprimerElement('candidatures', ${indexGlobal})">Supprimer</button>
+        </div>
+      `;
+    }
+
+    // Zone de réponse : staff peut toujours répondre, l'auteur peut répondre si pas encore clôturée
+    const peutRepondre = perm.estStaff || (estAuteur && !candidatureCloturee);
+    const zoneRepondre = peutRepondre ? `
+      <div class="zone-repondre-ticket">
+        <textarea id="reponse-candidature-${c.id}" placeholder="${perm.estStaff ? 'Répondre en tant que staff...' : 'Ajouter une précision...'}" rows="1"></textarea>
+        <button class="btn btn-plein btn-petit" onclick="repondreCandidature('${c.id}')">Envoyer</button>
+      </div>
+    ` : '';
+
+    return `
+      <div class="fil-post">
+        <div class="post-entete">
+          ${rendreAvatar(c.auteur)}
+          <span class="post-auteur ${classePseudoVip(c.auteur)}">${echapper(c.auteur)}</span>
+          ${obtenirBadgeRole(c.auteur)}
+          ${badgeStatut(c.statut)}
+          <span class="post-date">${formaterDate(c.date)}</span>
+        </div>
+        <div class="post-titre">${echapper(c.nom)}</div>
+        <div class="post-corps">${echapper(c.histoire)}</div>
+        ${rendreFilReponsesCandidature(c)}
+        ${zoneRepondre}
+        ${boutonsMod}
+      </div>
+    `;
+  }).join('');
+}
+
+async function repondreCandidature(candidatureId){
+  if(!exigerConnexion()) return;
+  const champ = document.getElementById(`reponse-candidature-${candidatureId}`);
+  if(!champ) return;
+  const message = champ.value.trim();
+  if(!message) return;
+
+  const indexGlobal = cache.candidatures.findIndex(c => c.id === candidatureId);
+  if(indexGlobal === -1) return;
+
+  const perm = verifierPermissions();
+  if(!cache.candidatures[indexGlobal].reponses) cache.candidatures[indexGlobal].reponses = [];
+  cache.candidatures[indexGlobal].reponses.push({
+    auteur: session.pseudo,
+    message,
+    estStaff: perm.estStaff,
+    date: new Date().toISOString()
+  });
+
+  await sauver('candidatures');
+  await ajouterPoints(POINTS_MESSAGE, 'réponse candidature');
+  rendreCandidatures();
+}
+
+function rendreFormulaireFaction(){
+  const zone = document.getElementById('zone-formulaire-faction');
+  if(session){
+    zone.innerHTML = `
+      <h3 style="font-size:15px; margin-bottom:12px;">Créer une fiche faction / entreprise</h3>
+      <div class="champ"><label for="fa-nom">Nom</label><input id="fa-nom" type="text" placeholder="Nom de la structure"></div>
+      <div class="champ"><label for="fa-type">Type</label>
+        <select id="fa-type">
+          <option value="legale">Entreprise légale</option>
+          <option value="illegale">Organisation illégale</option>
+          <option value="institution">Institution</option>
+        </select>
+      </div>
+      <div class="champ"><label for="fa-desc">Description</label><textarea id="fa-desc" placeholder="Détails..."></textarea></div>
+      <button class="btn btn-plein" onclick="publierFaction()">Publier</button>
+    `;
+  } else {
+    zone.innerHTML = `<p style="color:var(--texte-2); font-size:13px; margin:0;">Connecte-toi pour publier une fiche.</p>`;
+  }
+}
+async function publierFaction(){
+  if(!exigerConnexion()) return;
+  const nom = document.getElementById('fa-nom').value.trim();
+  const type = document.getElementById('fa-type').value;
+  const desc = document.getElementById('fa-desc').value.trim();
+  if(!nom || !desc) return;
+  cache.factions.unshift({ id: genererId(), nom, type, desc, auteur: session.pseudo, date: new Date().toISOString() });
+  await sauver('factions');
+  await ajouterPoints(POINTS_MESSAGE, 'fiche faction');
+  rendreFactions(); rendreStats();
+}
+function libelleType(type){
+  if(type === 'illegale') return '<span class="badge badge-rouge">organisation illégale</span>';
+  if(type === 'institution') return '<span class="badge badge-bleu">institution officielle</span>';
+  return '<span class="badge badge-vert">entreprise légale</span>';
+}
+function rendreFactions(){
+  const zone = document.getElementById('liste-factions');
+  if(!cache.factions.length){ zone.innerHTML = '<div class="liste-vide" style="grid-column:1/-1;">Aucune structure pour le moment.</div>'; return; }
+  
+  const perm = verifierPermissions();
+  zone.innerHTML = cache.factions.map((f, idx) => `
+    <div class="card fiche-faction" style="position:relative;">
+      <div class="fiche-entete"><h3>${echapper(f.nom)}</h3>${libelleType(f.type)}</div>
+      <p style="font-size:13px; color:var(--texte-1); white-space:pre-wrap; margin-bottom:10px;">${echapper(f.desc)}</p>
+      <div style="font-size:11px; color:var(--texte-3);">Créé par <span class="${classePseudoVip(f.auteur)}">${echapper(f.auteur)}</span></div>
+      ${perm.estStaff ? `
+        <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+          <button class="btn btn-danger btn-petit" onclick="supprimerElement('factions', ${idx})">Supprimer</button>
+        </div>
+      ` : ''}
+    </div>
+  `).join('');
+}
+
+function rendreFormulaireTicket(){
+  const zone = document.getElementById('zone-formulaire-ticket');
+  if(session){
+    zone.innerHTML = `
+      <h3 style="font-size:15px; margin-bottom:12px;">Ouvrir un ticket d'assistance privé</h3>
+      <div class="champ"><label for="ti-sujet">Sujet</label><input id="ti-sujet" type="text" placeholder="Résumé du problème rencontré"></div>
+      <div class="champ"><label for="ti-message">Message</label><textarea id="ti-message" placeholder="Expliquez en détail votre demande au Staff..."></textarea></div>
+      <button class="btn btn-plein" onclick="publierTicket()">Ouvrir le ticket</button>
+    `;
+  } else {
+    zone.innerHTML = `<p style="color:var(--texte-2); font-size:13px; margin:0;">Veuillez vous connecter pour soumettre un ticket privé d'assistance.</p>`;
+  }
+}
+async function publierTicket(){
+  if(!exigerConnexion()) return;
+  const sujet = document.getElementById('ti-sujet').value.trim();
+  const message = document.getElementById('ti-message').value.trim();
+  if(!sujet || !message) return;
+  cache.tickets.unshift({ id: genererId(), sujet, message, auteur: session.pseudo, statut: 'ouvert', date: new Date().toISOString(), reponses: [] });
+  await sauver('tickets');
+  await ajouterPoints(POINTS_MESSAGE, 'ticket');
+  rendreTickets();
+}
+function rendreFilReponses(ticket){
+  const reponses = ticket.reponses || [];
+  if(!reponses.length) return '';
+  return `
+    <div class="fil-reponses-ticket">
+      ${reponses.map(r => `
+        <div class="reponse-ticket ${r.estStaff ? 'de-staff' : 'de-membre'}">
+          ${rendreAvatar(r.auteur)}
+          <div class="reponse-corps">
+            <div class="reponse-entete">
+              <span class="auteur ${classePseudoVip(r.auteur)}">${echapper(r.auteur)}</span>
+              ${obtenirBadgeRole(r.auteur)}
+              <span class="date">${formaterDate(r.date)}</span>
+            </div>
+            <div class="reponse-texte">${echapper(r.message)}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function rendreTickets(){
+  const zone = document.getElementById('liste-tickets');
+  if(!session){ zone.innerHTML = '<div class="liste-vide">Vous devez être connecté pour voir vos tickets privés.</div>'; return; }
+  
+  const perm = verifierPermissions();
+  const mesTickets = cache.tickets.filter(t => t.auteur === session.pseudo || perm.estStaff);
+  if(!mesTickets.length){ zone.innerHTML = '<div class="liste-vide">Aucun ticket d\'assistance en cours.</div>'; return; }
+  
+  zone.innerHTML = mesTickets.map(t => {
+    const indexGlobal = cache.tickets.findIndex(orig => orig.id === t.id);
+    const estAuteur = t.auteur === session.pseudo;
+    const ticketClos = t.statut === 'clos' || t.statut === 'résolu';
+    
+    let boutonsStaff = '';
+    if (perm.estStaff) {
+      boutonsStaff = `
+        <div class="post-pied">
+          <button class="btn btn-petit" style="background:rgba(52,211,153,0.2);color:var(--vert);" onclick="modifierStatutElement('tickets', ${indexGlobal}, 'résolu')">✅ Marquer résolu</button>
+          <button class="btn btn-petit" style="background:rgba(241,103,90,0.2);color:var(--rouge);" onclick="modifierStatutElement('tickets', ${indexGlobal}, 'clos')">❌ Clore</button>
+          ${ticketClos ? `<button class="btn btn-petit" onclick="modifierStatutElement('tickets', ${indexGlobal}, 'ouvert')">↩️ Réouvrir</button>` : ''}
+          <button class="btn btn-danger btn-petit" style="margin-left:auto;" onclick="supprimerElement('tickets', ${indexGlobal})">Supprimer</button>
+        </div>
+      `;
+    }
+
+    const peutRepondre = (perm.estStaff || estAuteur) && !ticketClos;
+    const zoneRepondre = peutRepondre ? `
+      <div class="zone-repondre-ticket">
+        <textarea id="reponse-ticket-${t.id}" placeholder="${perm.estStaff ? 'Répondre en tant que staff...' : 'Ajouter une précision...'}" rows="1"></textarea>
+        <button class="btn btn-plein btn-petit" onclick="repondreTicket('${t.id}')">Envoyer</button>
+      </div>
+    ` : (ticketClos ? '<p style="font-size:12px; color:var(--texte-3); margin-top:10px;">Ce ticket est fermé, aucune nouvelle réponse n\'est possible.</p>' : '');
+
+    return `
+      <div class="fil-post" style="border-left: 3px solid var(--corail); padding-left: 14px;">
+        <div class="post-entete">
+          ${rendreAvatar(t.auteur)}
+          <span class="post-auteur ${classePseudoVip(t.auteur)}">${echapper(t.auteur)}</span>
+          ${obtenirBadgeRole(t.auteur)}
+          <span class="badge ${t.statut==='ouvert'?'badge-bleu':(t.statut==='en cours'?'badge-or':'badge-vert')}">🔒 ${t.statut}</span>
+          <span class="post-date">${formaterDate(t.date)}</span>
+        </div>
+        <div class="post-titre">${echapper(t.sujet)} <span style="font-size:11px; color:var(--corail-clair); opacity:0.8;">[Support Privé]</span></div>
+        <div class="post-corps">${echapper(t.message)}</div>
+        ${rendreFilReponses(t)}
+        ${zoneRepondre}
+        ${boutonsStaff}
+      </div>
+    `;
+  }).join('');
+}
+
+async function repondreTicket(ticketId){
+  if(!exigerConnexion()) return;
+  const champ = document.getElementById(`reponse-ticket-${ticketId}`);
+  if(!champ) return;
+  const message = champ.value.trim();
+  if(!message) return;
+
+  const indexGlobal = cache.tickets.findIndex(t => t.id === ticketId);
+  if(indexGlobal === -1) return;
+
+  const perm = verifierPermissions();
+  if(!cache.tickets[indexGlobal].reponses) cache.tickets[indexGlobal].reponses = [];
+  cache.tickets[indexGlobal].reponses.push({
+    auteur: session.pseudo,
+    message,
+    estStaff: perm.estStaff,
+    date: new Date().toISOString()
+  });
+
+  // Une réponse staff sur un ticket ouvert le passe automatiquement "en cours de traitement"
+  if(perm.estStaff && cache.tickets[indexGlobal].statut === 'ouvert'){
+    cache.tickets[indexGlobal].statut = 'en cours';
+  }
+
+  await sauver('tickets');
+  await ajouterPoints(POINTS_MESSAGE, 'réponse ticket');
+  rendreTickets();
+}
+
+function rendreFormulaireBannis(){
+  const zone = document.getElementById('zone-formulaire-bannis');
+  if(session && verifierPermissions().estStaff){
+    zone.innerHTML = `
+      <h3 style="font-size:15px; margin-bottom:12px; display:inline-flex; align-items:center; gap:8px;">Ajouter un joueur à la liste des bannis</h3>
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex-wrap:wrap;">
+        <div class="champ"><label for="ba-joueur">Joueur</label><input id="ba-joueur" type="text" placeholder="Pseudo RP"></div>
+        <div class="champ"><label for="ba-motif">Motif du ban</label><input id="ba-motif" type="text" placeholder="Raison de la sanction"></div>
+        <div class="champ"><label for="ba-duree">Durée de validité</label><input id="ba-duree" type="text" placeholder="Ex: 7 jours / Permanent"></div>
+      </div>
+      <button class="btn btn-plein" onclick="ajouterBanni()">Prononcer la sanction</button>
+    `;
+  } else {
+    zone.innerHTML = '';
+  }
+}
+async function ajouterBanni(){
+  if(!exigerConnexion()) return;
+  const joueur = document.getElementById('ba-joueur').value.trim();
+  const motif = document.getElementById('ba-motif').value.trim();
+  const duree = document.getElementById('ba-duree').value.trim();
+  if(!joueur || !motif) return;
+  cache.bannis.unshift({ id: genererId(), joueur, motif, duree, staff: session.pseudo, date: new Date().toISOString() });
+  await sauver('bannis');
+  rendreBannis(); rendreStats();
+}
+function rendreBannis(){
+  const corps = document.querySelector('#tableau-bannis tbody');
+  const vide = document.getElementById('bannis-vide');
+  if(!cache.bannis.length){ corps.innerHTML=''; vide.style.display='block'; return; }
+  vide.style.display='none';
+  
+  const perm = verifierPermissions();
+  corps.innerHTML = cache.bannis.map((b, idx) => `
+    <tr>
+      <td><strong>${echapper(b.joueur)}</strong></td>
+      <td>${echapper(b.motif)}</td>
+      <td><span class="badge badge-rouge">${echapper(b.duree)}</span></td>
+      <td>${formaterDate(b.date)}</td>
+      <td>${echapper(b.staff)}</td>
+      <td>
+        ${perm.estStaff ? `<button class="btn btn-danger btn-petit" onclick="supprimerElement('bannis', ${idx})">❌ Lever</button>` : '-'}
+      </td>
+    </tr>
+  `).join('');
+}
+
+function rendreGestionRoles(){
+  const zone = document.getElementById('liste-membres-roles');
+  const onglet = document.getElementById('onglet-gestion-roles');
+  
+  if(!session) {
+    zone.innerHTML = '<div class="liste-vide">Connecte-toi pour accéder à la gestion des rôles.</div>';
+    return;
+  }
+  
+  const perm = verifierPermissions();
+
+  const entrees = Object.entries(cache.utilisateurs || {});
+  if(!entrees.length) { zone.innerHTML = '<div class="liste-vide">Aucun membre enregistré sur l\'infrastructure.</div>'; return; }
+
+  zone.innerHTML = entrees.map(([cleUser, u]) => {
+    const sel = (val) => roleCorrespond(u.role, val) ? 'selected' : '';
+    const nbWarns = obtenirNombreWarns(u.pseudo);
+    const warns = cache.warns[cleUser] || [];
+    
+    return `
+      <div class="ligne-role">
+        <div class="info-user">
+          ${rendreAvatar(u.pseudo, '', 'width:26px; height:26px; font-size:11px;')}
+          <strong class="${classePseudoVip(u.pseudo)}" style="font-size:14px; margin-right:8px;">${echapper(u.pseudo)}</strong>
+          ${nbWarns > 0 ? `<span style="background:rgba(255,107,74,0.2);color:var(--corail);padding:2px 8px;border-radius:8px;font-size:11px;font-weight:600;margin-right:8px;">⚠️ ${nbWarns}</span>` : ''}
+          ${obtenirBadgeRole(u.pseudo)}
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          ${perm.estStaff ? `
+          <select data-user="${echapper(cleUser)}" onchange="changerRoleUtilisateur(this.dataset.user, this.value)">
+            <option value="${ROLES.MEMBRE}" ${sel(ROLES.MEMBRE)}>👤 Membre</option>
+            <option value="${ROLES.STAFF}" ${sel(ROLES.STAFF)}>⭐ Staff</option>
+            <option value="${ROLES.TEST_SUPPORT}" ${sel(ROLES.TEST_SUPPORT)}>🎫 Test Support</option>
+            <option value="${ROLES.SUPPORT}" ${sel(ROLES.SUPPORT)}>🎫 Support</option>
+            <option value="${ROLES.TEST_MODERATEUR}" ${sel(ROLES.TEST_MODERATEUR)}>⚖️ Test Modérateur</option>
+            <option value="${ROLES.MODERATEUR}" ${sel(ROLES.MODERATEUR)}>⚖️ Modérateur</option>
+            <option value="${ROLES.TEST_ADMIN}" ${sel(ROLES.TEST_ADMIN)}>🛡️ Test Admin</option>
+            <option value="${ROLES.ADMINISTRATEUR}" ${sel(ROLES.ADMINISTRATEUR)}>🛡️ Administrateur</option>
+            <option value="${ROLES.GERANT_STAFF}" ${sel(ROLES.GERANT_STAFF)}>💼 Gérant Staff</option>
+            <option value="${ROLES.CO_FONDATEUR}" ${sel(ROLES.CO_FONDATEUR)}>🤝 Co-Fondateur</option>
+            ${perm.estFondateur ? `<option value="${ROLES.FONDATEUR}" ${sel(ROLES.FONDATEUR)}>👑 Fondateur</option>` : (roleCorrespond(u.role, ROLES.FONDATEUR) ? `<option value="${ROLES.FONDATEUR}" selected disabled>👑 Fondateur</option>` : '')}
+          </select>
+          <button class="btn btn-petit" style="background:rgba(255,107,74,0.2);color:var(--corail);" onclick="ouvrirModaleWarn('${echapper(u.pseudo).replace(/'/g, "\\'")}')">⚠️ Warn</button>
+          ${nbWarns > 0 ? `
+            <button class="btn btn-petit btn-discret" onclick="afficherWarns('${echapper(u.pseudo).replace(/'/g, "\\'")}'))" title="Voir les warns">📋 ${nbWarns}</button>
+            <button class="btn btn-petit" style="background:rgba(48,209,88,0.2);color:var(--vert);" onclick="retirerWarn('${echapper(u.pseudo).replace(/'/g, "\\'")}'))" title="Retirer le dernier warn">✓ Retirer dernier</button>
+          ` : ''}
+          ` : `<span style="color:var(--texte-2); font-size:13px;">${echapper(u.role || 'Membre')}</span>`}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function changerRoleUtilisateur(cleUser, nouveauRole){
+  if (!session) {
+    alert('Tu dois être connecté pour modifier les rôles.');
+    rendreGestionRoles();
+    return;
+  }
+
+  const perm = verifierPermissions();
+  if(nouveauRole.toLowerCase() === ROLES.FONDATEUR.toLowerCase() && !perm.estFondateur){
+    alert("Seul un Fondateur peut attribuer ce rôle.");
+    await chargerTout(); rafraichirTout(); return;
+  }
+
+  try {
+    const reponse = await fetch(`${SERVEUR_URL}/api/roles/changer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pseudo: session.pseudo, cleUser, nouveauRole })
+    });
+    const data = await reponse.json().catch(() => ({}));
+    if (!reponse.ok) {
+      alert(data.error || 'Impossible de modifier le rôle.');
+      await chargerTout(); rafraichirTout(); return;
+    }
+  } catch (e) {
+    alert('Erreur réseau lors du changement de rôle.');
+    return;
+  }
+
+  const cibleCle = trouverCleParPseudo(cleUser) || cleUser;
+  if(session && (session.pseudo.toLowerCase() === String(cleUser).toLowerCase() || trouverCleParPseudo(session.pseudo) === cibleCle)) {
+    session.role = nouveauRole;
+    localStorage.setItem('cote_azur_session', JSON.stringify(session));
+  }
+
+  await chargerTout();
+  rafraichirTout();
+}
+
+async function modifierStatutElement(cleTableau, index, nouveauStatut) {
+  if (cache[cleTableau] && cache[cleTableau][index]) {
+    cache[cleTableau][index].statut = nouveauStatut;
+    await sauver(cleTableau);
+    await chargerTout();
+    rafraichirTout();
+  }
+}
+
+async function supprimerElement(cleTableau, index) {
+  if (!confirm("Voulez-vous supprimer définitivement cet enregistrement de la base JSON ?")) return;
+  if (cache[cleTableau] && cache[cleTableau][index]) {
+    cache[cleTableau].splice(index, 1);
+    await sauver(cleTableau);
+    await chargerTout();
+    rafraichirTout();
+  }
+}
+
+/* ---------- UTILISATEURS EN LIGNE ---------- */
+function estMembreEnLigne(pseudo) {
+  const cible = String(pseudo || '').trim().toLowerCase();
+  return cible && listePresence.some(p => String(p || '').trim().toLowerCase() === cible);
+}
+
+function puceEnLigneHtml(pseudo) {
+  return estMembreEnLigne(pseudo)
+    ? '<span class="puce-en-ligne" title="En ligne"></span>'
+    : '<span class="puce-hors-ligne" title="Hors ligne"></span>';
+}
+
+function rendreNomMembreAvecPuce(pseudo) {
+  return `<div class="msg-conversation-nom-ligne">${puceEnLigneHtml(pseudo)}<span>${echapper(pseudo)}</span></div>`;
+}
+
+function trierMembresParPresence(membres) {
+  return [...membres].sort((a, b) => {
+    const aEnLigne = estMembreEnLigne(a.pseudo) ? 0 : 1;
+    const bEnLigne = estMembreEnLigne(b.pseudo) ? 0 : 1;
+    if (aEnLigne !== bEnLigne) return aEnLigne - bEnLigne;
+    return String(a.pseudo || '').localeCompare(String(b.pseudo || ''), 'fr', { sensitivity: 'base' });
+  });
+}
+
+function afficherUtilisateursEnLigne() {
+  const pseudos = [...new Set(listePresence.filter(Boolean))];
+  const nbEnLigne = pseudos.length;
+
+  const statEnLigne = document.getElementById('stat-en-ligne');
+  if (statEnLigne) statEnLigne.textContent = nbEnLigne;
+
+  const nbSidebar = document.getElementById('nb-en-ligne-sidebar');
+  if (nbSidebar) nbSidebar.textContent = nbEnLigne;
+
+  const htmlListe = pseudos.length
+    ? pseudos.map(pseudo => {
+        const u = getUtilisateur(pseudo) || Object.values(cache.utilisateurs || {}).find(x => x.pseudo === pseudo);
+        const nom = u?.pseudo || pseudo;
+        return `<div class="membre-en-ligne">${rendreAvatar(nom, '', 'width:22px;height:22px;font-size:10px;')}<span class="${classePseudoVip(nom)}">${echapper(nom)}</span>${obtenirBadgeRole(nom)}</div>`;
+      }).join('')
+    : '<div style="font-size:12px;color:var(--texte-3);padding:4px 0;">Personne en ligne pour le moment</div>';
+
+  const zoneAccueil = document.getElementById('liste-en-ligne-accueil');
+  if (zoneAccueil) zoneAccueil.innerHTML = htmlListe;
+
+  const zoneSidebar = document.getElementById('liste-en-ligne-sidebar');
+  if (zoneSidebar) zoneSidebar.innerHTML = htmlListe;
+
+  if (document.getElementById('panneau-messagerie')?.classList.contains('ouvert')) {
+    filtrerConversations(document.getElementById('recherche-conversations')?.value || '');
+  } else if (conversationActive) {
+    mettreAJourEnteteDiscussion();
+  }
+}
+
+function mettreAJourEnteteDiscussion() {
+  if (!conversationActive) return;
+  const u = getUtilisateur(conversationActive);
+  const pseudo = u ? u.pseudo : conversationActive;
+  const nomEl = document.getElementById('discussion-nom');
+  if (nomEl) nomEl.innerHTML = `${puceEnLigneHtml(pseudo)} ${echapper(pseudo)}`;
+}
+
+/* ---------- NOTIFICATIONS ---------- */
+function compterNotificationsNonLues(){
+  if (!session) return 0;
+  const cle = cleUtilisateur(session.pseudo);
+  return (cache.notifications?.[cle] || []).filter(n => !n.lu).length;
+}
+
+function toggleNotifications(){
+  const panneau = document.getElementById('panneau-notifications');
+  if (!panneau) return;
+  panneau.classList.toggle('ouvert');
+  if (panneau.classList.contains('ouvert')) marquerNotificationsLues();
+}
+
+async function marquerNotificationsLues(){
+  if (!session) return;
+  try {
+    await fetch(`${SERVEUR_URL}/api/notifications/lire`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pseudo: session.pseudo })
+    });
+    const cle = session.pseudo.toLowerCase();
+    (cache.notifications?.[cle] || []).forEach(n => { n.lu = true; });
+    rendreZoneCompte();
+    rendreNotifications();
+  } catch (e) { console.error(e); }
+}
+
+function rendreNotifications(){
+  const panneau = document.getElementById('panneau-notifications');
+  if (!panneau) return;
+  if (!session) { panneau.innerHTML = ''; return; }
+  const cle = cleUtilisateur(session.pseudo);
+  const notifs = cache.notifications?.[cle] || [];
+  if (!notifs.length) {
+    panneau.innerHTML = '<div class="notif-item">Aucune notification</div>';
+    return;
+  }
+  panneau.innerHTML = notifs.slice(0, 30).map(n => `
+    <div class="notif-item ${n.lu ? '' : 'non-lu'}">
+      <div>${formaterTexteAvecMentions(n.message)}</div>
+      <div class="notif-meta">${n.contexte ? echapper(n.contexte) + ' · ' : ''}${formaterDate(n.date)}</div>
+    </div>
+  `).join('');
+}
+
+/* ---------- CHAT STAFF ---------- */
+function rendreCommandesBoutiqueStaff(){
+  const zone = document.getElementById('zone-commandes-boutique-staff');
+  if (!zone) return;
+  const perm = verifierPermissions();
+  if (!perm.estStaff) { zone.innerHTML = ''; return; }
+
+  const commandes = (cache.boutique?.commandes || []).filter(c => c.statut === 'en_attente');
+  if (!commandes.length) {
+    zone.innerHTML = '';
+    return;
+  }
+
+  zone.innerHTML = `
+    <div class="commandes-staff-bloc">
+      <h4>🛒 Demandes boutique en attente <span class="badge badge-or">${commandes.length}</span></h4>
+      ${commandes.map(c => `
+        <div class="commande-boutique-card glass-surface">
+          <div class="info-pack">
+            <strong>${echapper(c.packNom || c.pack)}</strong>
+            <div style="font-size:13px; color:var(--texte-2); margin-top:4px;">
+              ${echapper(c.pseudo)} · ${(c.prix || 0).toLocaleString('fr-FR')} pts · ${formaterDate(c.date)}
+            </div>
+          </div>
+          <div class="commande-boutique-actions">
+            <button class="btn btn-petit" style="background:rgba(52,211,153,0.2);color:var(--vert);" onclick="traiterCommandeBoutique('${c.id}', 'accepter')">✅ Accepter</button>
+            <button class="btn btn-petit btn-danger" onclick="traiterCommandeBoutique('${c.id}', 'refuser')">❌ Refuser</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+async function traiterCommandeBoutique(commandeId, action){
+  if (!exigerConnexion() || !verifierPermissions().estStaff) return;
+  if (action === 'refuser' && !confirm('Refuser cette commande ? Les points seront remboursés au joueur.')) return;
+  if (action === 'accepter' && !confirm('Accepter cette commande boutique ? Le grade VIP sera activé 1 mois.')) return;
+
+  try {
+    const reponse = await fetch(`${SERVEUR_URL}/api/boutique/commandes/${commandeId}/traiter`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pseudo: session.pseudo, action })
+    });
+    const data = await reponse.json().catch(() => ({}));
+    if (!reponse.ok) {
+      alert(data.error || 'Impossible de traiter la commande.');
+      return;
+    }
+    jouerSonNotification();
+    await chargerTout();
+    rendreCommandesBoutiqueStaff();
+    rendreStaffChat();
+    rendreBoutique();
+  } catch (e) {
+    alert('Erreur réseau.');
+  }
+}
+
+function rendreStaffChat(){
+  rendreCommandesBoutiqueStaff();
+  const zone = document.getElementById('liste-staff-messages');
+  if (!zone) return;
+  if (!verifierPermissions().estStaff) {
+    zone.innerHTML = '<div class="liste-vide">Accès réservé au staff.</div>';
+    return;
+  }
+  const messages = cache.staff?.messages || [];
+  if (!messages.length) {
+    zone.innerHTML = '<div class="liste-vide">Aucun message staff. Échange ici avec l\'équipe.</div>';
+    return;
+  }
+  zone.innerHTML = messages.slice().reverse().map(m => `
+    <div class="chat-staff-msg glass-surface">
+      <div class="post-entete">
+        ${rendreAvatar(m.auteur)}
+        <span class="post-auteur">${echapper(m.auteur)}</span>
+        ${obtenirBadgeRole(m.auteur)}
+        <span class="post-date">${formaterDate(m.date)}</span>
+      </div>
+      <div class="post-corps">${formaterTexteAvecMentions(m.message)}</div>
+    </div>
+  `).join('');
+}
+
+async function envoyerMessageStaff(){
+  if (!exigerConnexion() || !verifierPermissions().estStaff) return;
+  const input = document.getElementById('staff-message-input');
+  const message = input.value.trim();
+  if (!message) return;
+  if (!cache.staff) cache.staff = { messages: [], sanctions: [] };
+  if (!cache.staff.messages) cache.staff.messages = [];
+
+  cache.staff.messages.push({
+    id: genererId(),
+    auteur: session.pseudo,
+    message,
+    media: '',
+    date: new Date().toISOString()
+  });
+
+  const mentions = extraireMentions(message);
+  for (const cle of mentions) {
+    if (session && cle === trouverCleParPseudo(session.pseudo)) continue;
+    await creerNotification(cle, {
+      type: 'mention',
+      auteur: session.pseudo,
+      message: message.slice(0, 200),
+      contexte: 'Discussion staff'
+    });
+  }
+
+  await sauver('staff');
+  input.value = '';
+  rendreStaffChat();
+}
+
+/* ---------- RAFRAICHISSEMENT GLOBAL ---------- */
+function rafraichirTout(){
+  renderingFormulaires();
+  afficherUtilisateursEnLigne();
+  rendreNotifications();
+}
+
+function renderingFormulaires() {
+  rendreZoneCompte();
+  rendreStats();
+  rendreFormulaireAnnonce(); rendreAnnonces();
+  rendreFormulaireAnnonceEntreprise(); rendreAnnoncesEntreprise();
+  rendreFormulaireDiscussion(); rendreDiscussions();
+  rendreFormulaireDiscussionRP(); rendreDiscussionsRP();
+  rendreBoutique();
+  rendreFormulaireCandidature(); rendreCandidatures();
+  rendreFormulaireFaction(); renderingFactionsFix();
+  rendreFormulaireTicket(); rendreTickets();
+  rendreFormulaireBannis(); rendreBannis();
+  rendreGestionRoles();
+  rendreCommandesBoutiqueStaff();
+  rendreStaffChat();
+  rendreStatutServeurMini();
+}
+
+// Rafraîchissement déclenché par un événement temps réel : ne régénère QUE les listes affichées,
+// jamais les formulaires de saisie, pour ne pas effacer un message en cours de frappe chez l'utilisateur.
+function rendreListesUniquement() {
+  rendreStats();
+  rendreAnnonces();
+  rendreAnnoncesEntreprise();
+  rendreDiscussions();
+  rendreDiscussionsRP();
+  rendreBoutique();
+  rendreCandidatures();
+  renderingFactionsFix();
+  rendreTickets();
+  rendreBannis();
+  rendreGestionRoles();
+  rendreCommandesBoutiqueStaff();
+  rendreStaffChat();
+}
+function renderingFactionsFix(){
+  try { rendreFactions(); } catch(e){ console.error(e); }
+}
+
+/* ---------- INITIALISATION AUTOMATIQUE ---------- */
+(async function init(){
+  const sessionSauvegardee = localStorage.getItem('cote_azur_session');
+  if (sessionSauvegardee) {
+    try {
+      session = JSON.parse(sessionSauvegardee);
+    } catch(e) {
+      localStorage.removeItem('cote_azur_session');
+    }
+  }
+
+  await chargerTout();
+  await chargerStatutServeur();
+  dernierNbNotifs = compterNotificationsNonLues();
+  rafraichirTout();
+  changerVue('accueil');
+  initialiserTempsReel();
+  envoyerPresenceSocket();
+
+  if(intervalleStatutServeur) clearInterval(intervalleStatutServeur);
+  intervalleStatutServeur = setInterval(async () => {
+    await chargerStatutServeur();
+    rendreStatutServeurMini();
+  }, 30000);
+
+  document.addEventListener('click', (e) => {
+    const panneau = document.getElementById('panneau-notifications');
+    if (!panneau?.classList.contains('ouvert')) return;
+    if (!e.target.closest('#panneau-notifications') && !e.target.closest('.btn-notifications')) {
+      panneau.classList.remove('ouvert');
+    }
+  });
+})();
+
+document.getElementById('voile-connexion').addEventListener('click', (e)=>{ if(e.target.id==='voile-connexion') fermerModale('voile-connexion'); });
+document.getElementById('voile-inscription').addEventListener('click', (e)=>{ if(e.target.id==='voile-inscription') fermerModale('voile-inscription'); });
+document.getElementById('voile-profil').addEventListener('click', (e)=>{ if(e.target.id==='voile-profil') fermerModale('voile-profil'); });
+['co-pseudo','co-mdp'].forEach(id => document.getElementById(id).addEventListener('keydown', e => { if(e.key==='Enter') connecterUtilisateur(); }));
+
+/* ---------- MESSAGERIE ---------- */
+let conversationActive = null;
+
+let audioNotification = null;
+let sonInitialise = false;
+
+function initialiserSonNotification() {
+  if (sonInitialise) return;
+  try {
+    audioNotification = new Audio('https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3');
+    audioNotification.volume = 0.45;
+    sonInitialise = true;
+  } catch (e) {
+    console.log('Impossible de charger le son de notification:', e);
+  }
+}
+
+function jouerSonNotification() {
+  initialiserSonNotification();
+  if (!audioNotification) return;
+  audioNotification.currentTime = 0;
+  audioNotification.play().catch(() => {});
+}
+
+function afficherToastNotification(texte) {
+  const existant = document.querySelector('.toast-notif');
+  if (existant) existant.remove();
+  const toast = document.createElement('div');
+  toast.className = 'toast-notif';
+  toast.textContent = texte;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}
+
+document.addEventListener('click', () => initialiserSonNotification(), { once: true });
+
+// Réglement tabs functionality
+document.addEventListener('click', (e) => {
+  if (e.target.classList.contains('reglement-tab')) {
+    const tabId = e.target.dataset.tab;
+    
+    // Remove active class from all tabs and contents
+    document.querySelectorAll('.reglement-tab').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.reglement-content').forEach(content => content.classList.remove('active'));
+    
+    // Add active class to clicked tab and corresponding content
+    e.target.classList.add('active');
+    const content = document.getElementById(tabId);
+    if (content) content.classList.add('active');
+  }
+});
+
+// Règlement acceptance check
+function verifierAcceptationReglement() {
+  const aAccepte = localStorage.getItem('reglement_accepte');
+  const dateAcceptation = localStorage.getItem('reglement_date');
+  const reglementVersion = '2024-11-05';
+  
+  // Si l'utilisateur n'a pas accepté ou si la version a changé
+  if (!aAccepte || dateAcceptation !== reglementVersion) {
+    afficherModalReglement();
+  } else {
+    cacherModalReglement();
+  }
+}
+
+function afficherModalReglement() {
+  const modal = document.getElementById('reglement-accept-modal');
+  const blocked = document.getElementById('site-blocked');
+  const app = document.querySelector('.app');
+  
+  if (modal) modal.classList.remove('hidden');
+  if (blocked) blocked.classList.remove('hidden');
+  if (app) app.style.filter = 'blur(10px)';
+  if (app) app.style.pointerEvents = 'none';
+}
+
+function cacherModalReglement() {
+  const modal = document.getElementById('reglement-accept-modal');
+  const blocked = document.getElementById('site-blocked');
+  const app = document.querySelector('.app');
+  
+  if (modal) modal.classList.add('hidden');
+  if (blocked) blocked.classList.add('hidden');
+  if (app) app.style.filter = '';
+  if (app) app.style.pointerEvents = '';
+}
+
+function accepterReglement() {
+  const reglementVersion = '2024-11-05';
+  localStorage.setItem('reglement_accepte', 'true');
+  localStorage.setItem('reglement_date', reglementVersion);
+  
+  // Si l'utilisateur est connecté, sauvegarder l'acceptation dans ses données
+  if (session) {
+    const cle = session.pseudo.toLowerCase();
+    if (cache.utilisateurs[cle]) {
+      cache.utilisateurs[cle].reglementAccepte = true;
+      cache.utilisateurs[cle].reglementDate = reglementVersion;
+      sauver('utilisateurs');
+    }
+  }
+  
+  cacherModalReglement();
+}
+
+function refuserReglement() {
+  alert('Vous devez accepter le règlement pour accéder au site.');
+  // L'utilisateur reste bloqué sur le modal
+}
+
+// Check on page load
+document.addEventListener('DOMContentLoaded', () => {
+  verifierAcceptationReglement();
+});
+
+function animerBoutonMessagerie() {
+  const btn = document.querySelector('.btn-messagerie');
+  if (btn) {
+    btn.classList.add('has-notification');
+    setTimeout(() => btn.classList.remove('has-notification'), 500);
+  }
+}
+
+function animerBoutonNotifications() {
+  const btn = document.querySelector('.btn-notifications');
+  if (btn) {
+    btn.classList.add('has-notification');
+    setTimeout(() => btn.classList.remove('has-notification'), 500);
+  }
+}
+
+function compterMessagesNonLus() {
+  if (!session || !cache.messagesPrives?.messages) return 0;
+  return cache.messagesPrives.messages.filter(
+    m => m.destinataire === session.pseudo && !m.lu
+  ).length;
+}
+
+async function actualiserBadgeMessages() {
+  if (!session) return;
+  try {
+    const r = await fetch(`${SERVEUR_URL}/api/messages-prives/non-lus?pseudo=${encodeURIComponent(session.pseudo)}`);
+    if (r.ok) {
+      const { count } = await r.json();
+      return count;
+    }
+  } catch (e) {}
+  return compterMessagesNonLus();
+}
+
+function toggleMessagerie() {
+  const panneau = document.getElementById('panneau-messagerie');
+  if (panneau.classList.contains('ouvert')) {
+    panneau.classList.remove('ouvert');
+  } else {
+    panneau.classList.add('ouvert');
+    filtrerConversations('');
+  }
+}
+
+function rendreElementConversation(pseudo, apercu, options = {}) {
+  const badgeNonLu = options.badgeNonLu || '';
+  const classeNonLu = options.classeNonLu || '';
+  const detailHtml = (options.detailHtml !== undefined && options.detailHtml !== null)
+    ? options.detailHtml
+    : echapper(apercu || '');
+  return `
+    <div class="msg-conversation ${classeNonLu}" onclick='ouvrirDiscussion(${JSON.stringify(pseudo)})'>
+      ${rendreAvatar(pseudo, '', 'width:40px;height:40px;font-size:16px;')}
+      <div class="msg-conversation-info">
+        ${rendreNomMembreAvecPuce(pseudo)}
+        <div class="msg-conversation-apercu">${detailHtml}</div>
+      </div>
+      ${badgeNonLu}
+    </div>
+  `;
+}
+
+function rendreListeMembresMessages(membres, titre) {
+  if (!membres.length) return '';
+  return `
+    <div style="padding:12px; color:var(--texte-3); font-size:13px;">${titre}</div>
+    ${membres.map(u => {
+      const nbWarns = obtenirNombreWarns(u.pseudo);
+      const roleHtml = `${obtenirBadgeRole(u.pseudo)}${nbWarns > 0 ? `<span style="background:rgba(255,107,74,0.2);color:var(--corail);padding:2px 6px;border-radius:6px;font-size:10px;font-weight:600;margin-left:6px;">⚠️ ${nbWarns}</span>` : ''}`;
+      return rendreElementConversation(u.pseudo, '', { detailHtml: roleHtml });
+    }).join('')}
+  `;
+}
+
+function obtenirMembresRecherche(recherche, conversationsExclues = []) {
+  const terme = String(recherche || '').trim().toLowerCase();
+  const participantsExclus = new Set(
+    conversationsExclues.map(c => String(c.autreParticipant || '').trim().toLowerCase()).filter(Boolean)
+  );
+  return trierMembresParPresence(
+    Object.values(cache.utilisateurs || {})
+      .filter(u => u?.pseudo && u.pseudo !== session?.pseudo)
+      .filter(u => !participantsExclus.has(u.pseudo.toLowerCase()))
+      .filter(u => !terme || u.pseudo.toLowerCase().includes(terme))
+  );
+}
+
+let rechercheConversations = '';
+let suggestionsActives = null;
+
+function chargerConversations() {
+  filtrerConversations(rechercheConversations || '');
+}
+
+function filtrerConversations(recherche) {
+  rechercheConversations = recherche;
+  if (!session) return;
+
+  const liste = document.getElementById('liste-conversations');
+  fetch(`${SERVEUR_URL}/api/messages-prives/conversations?pseudo=${encodeURIComponent(session.pseudo)}`)
+    .then(r => r.ok ? r.json() : { conversations: [] })
+    .then(({ conversations = [] }) => {
+      const terme = String(rechercheConversations || '').trim().toLowerCase();
+      const conversationsFiltrees = (terme
+        ? conversations.filter(c => (c.autreParticipant || '').toLowerCase().includes(terme))
+        : conversations
+      ).slice().sort((a, b) => {
+        const ao = estMembreEnLigne(a.autreParticipant) ? 0 : 1;
+        const bo = estMembreEnLigne(b.autreParticipant) ? 0 : 1;
+        if (ao !== bo) return ao - bo;
+        return new Date(b.dateDernierMessage || b.dateCreation || 0) - new Date(a.dateDernierMessage || a.dateCreation || 0);
+      });
+
+      const membresTrouves = obtenirMembresRecherche(terme, conversationsFiltrees).slice(0, terme ? 10 : 12);
+
+      if (!conversationsFiltrees.length && !membresTrouves.length) {
+        liste.innerHTML = terme
+          ? `<div style="text-align:center;padding:40px 20px;color:var(--texte-3);"><p>Aucun résultat pour "${echapper(rechercheConversations)}"</p></div>`
+          : `<div style="text-align:center;padding:40px 20px;color:var(--texte-3);"><p>Aucune conversation</p><p style="font-size:12px;margin-top:8px;">Recherche un membre pour démarrer</p></div>`;
+        return;
+      }
+
+      const conversationsHtml = conversationsFiltrees.map(conv => {
+        const pseudo = conv.autreParticipant || 'Membre';
+        const texte = conv.dernierMessage?.texte || '';
+        const apercu = texte.substring(0, 50) + (texte.length > 50 ? '...' : '');
+        const badgeNonLu = conv.messagesNonLus > 0 ? `<span class="msg-badge-non-lu">${conv.messagesNonLus}</span>` : '';
+        return rendreElementConversation(pseudo, apercu, {
+          badgeNonLu,
+          classeNonLu: conv.messagesNonLus > 0 ? 'non-lu' : ''
+        });
+      }).join('');
+
+      const membresHtml = rendreListeMembresMessages(
+        membresTrouves,
+        terme ? (conversationsFiltrees.length ? 'Autres membres' : 'Membres trouvés') : 'Membres — vert = en ligne'
+      );
+
+      liste.innerHTML = conversationsHtml + membresHtml;
+    })
+    .catch(() => {
+      liste.innerHTML = '<div class="liste-vide">Erreur de chargement.</div>';
+    });
+}
+
+function afficherSuggestionsMentions(input) {
+  const texte = input.value;
+  const cursorPos = input.selectionStart ?? texte.length;
+  const textAvant = texte.substring(0, cursorPos);
+  const match = /(^|[\s(])@([A-Za-zÀ-ÿ0-9_.-]{0,40})$/.exec(textAvant);
+
+  if (!match) {
+    masquerSuggestions();
+    return;
+  }
+
+  const prefixe = match[1] || '';
+  const recherche = (match[2] || '').toLowerCase();
+  const suggestions = trierMembresParPresence(
+    Object.values(cache.utilisateurs || {}).filter(u => {
+      if (!u?.pseudo || u.pseudo === session?.pseudo) return false;
+      const pseudo = u.pseudo.toLowerCase();
+      return !recherche || pseudo.includes(recherche);
+    })
+  ).slice(0, 10);
+
+  if (!suggestions.length) {
+    masquerSuggestions();
+    return;
+  }
+
+  afficherSuggestions(input, suggestions, (pseudo) => {
+    const debut = texte.substring(0, cursorPos - match[0].length);
+    const fin = texte.substring(cursorPos);
+    input.value = debut + prefixe + '@' + pseudo + ' ' + fin;
+    const pos = (debut + prefixe + '@' + pseudo + ' ').length;
+    input.selectionStart = input.selectionEnd = pos;
+    masquerSuggestions();
+    input.focus();
+  });
+}
+
+function afficherSuggestions(input, suggestions, onSelect) {
+  masquerSuggestions();
+
+  const rect = input.getBoundingClientRect();
+  const div = document.createElement('div');
+  div.className = 'autocomplete-suggestions';
+  div.style.top = (rect.bottom + window.scrollY + 6) + 'px';
+  div.style.left = rect.left + 'px';
+  div.style.width = Math.max(rect.width, 260) + 'px';
+
+  let selectedIndex = 0;
+  const renderSuggestions = () => {
+    div.innerHTML = suggestions.map((u, idx) => `
+      <div class="autocomplete-item ${idx === selectedIndex ? 'selected' : ''}" data-index="${idx}">
+        ${rendreAvatar(u.pseudo, '', 'width:24px;height:24px;font-size:11px;')}
+        ${puceEnLigneHtml(u.pseudo)}
+        <span>${echapper(u.pseudo)}</span>
+        ${obtenirBadgeRole(u.pseudo)}
+      </div>
+    `).join('');
+    div.querySelectorAll('.autocomplete-item').forEach(item => {
+      item.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        onSelect(suggestions[parseInt(item.dataset.index, 10)].pseudo);
+      });
+    });
+  };
+
+  renderSuggestions();
+  document.body.appendChild(div);
+
+  const handleKeyDown = (e) => {
+    if (!suggestionsActives) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedIndex = (selectedIndex + 1) % suggestions.length;
+      suggestionsActives.selectedIndex = selectedIndex;
+      renderSuggestions();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedIndex = (selectedIndex - 1 + suggestions.length) % suggestions.length;
+      suggestionsActives.selectedIndex = selectedIndex;
+      renderSuggestions();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      onSelect(suggestions[selectedIndex].pseudo);
+    } else if (e.key === 'Escape') {
+      masquerSuggestions();
+    }
+  };
+
+  input.addEventListener('keydown', handleKeyDown);
+  suggestionsActives = { div, input, handleKeyDown };
+}
+
+function masquerSuggestions() {
+  if (!suggestionsActives) return;
+  suggestionsActives.input.removeEventListener('keydown', suggestionsActives.handleKeyDown);
+  suggestionsActives.div.remove();
+  suggestionsActives = null;
+}
+
+document.addEventListener('click', (e) => {
+  if (suggestionsActives && !suggestionsActives.div.contains(e.target) && e.target !== suggestionsActives.input) {
+    masquerSuggestions();
+  }
+});
+
+function champSupporteMentions(el) {
+  if (!el) return false;
+  const ids = ['staff-message-input', 'msg-input', 'an-corps', 'ae-corps', 'di-corps', 'drp-corps', 'ti-message', 'ca-histoire', 'fa-desc'];
+  const prefixes = ['reponse-ticket-', 'reponse-candidature-'];
+  return ids.includes(el.id) || prefixes.some(p => String(el.id || '').startsWith(p));
+}
+
+document.addEventListener('input', (e) => {
+  if (champSupporteMentions(e.target)) afficherSuggestionsMentions(e.target);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!champSupporteMentions(e.target) || e.defaultPrevented) return;
+  if (e.target.id === 'msg-input' && e.key === 'Enter' && !suggestionsActives) {
+    e.preventDefault();
+    envoyerMessage();
+  }
+});
+
+function ouvrirDiscussion(pseudoDestinataire) {
+  if (!session) return;
+
+  conversationActive = pseudoDestinataire;
+  const zone = document.getElementById('zone-discussion');
+  zone.classList.add('ouvert');
+
+  const u = getUtilisateur(pseudoDestinataire);
+  const pseudoAffiche = u ? u.pseudo : pseudoDestinataire;
+  document.getElementById('discussion-avatar').innerHTML = rendreAvatar(pseudoAffiche, '', 'width:32px;height:32px;font-size:14px;');
+  mettreAJourEnteteDiscussion();
+
+  fetch(`${SERVEUR_URL}/api/messages-prives/marquer-lu`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pseudo: session.pseudo, autreParticipant: pseudoAffiche })
+  }).finally(() => {
+    chargerMessages();
+    rendreZoneCompte();
+    chargerConversations();
+  });
+}
+
+function fermerDiscussion() {
+  const zone = document.getElementById('zone-discussion');
+  zone.classList.remove('ouvert');
+  conversationActive = null;
+  chargerConversations();
+  rendreZoneCompte();
+}
+
+function chargerMessages(dernierEstNouveau) {
+  if (!session || !conversationActive) return;
+
+  const u = getUtilisateur(conversationActive);
+  const pseudoDest = u ? u.pseudo : conversationActive;
+
+  fetch(`${SERVEUR_URL}/api/messages-prives/messages?pseudo=${encodeURIComponent(session.pseudo)}&autreParticipant=${encodeURIComponent(pseudoDest)}`)
+    .then(r => r.ok ? r.json() : { messages: [] })
+    .then(({ messages }) => {
+      const zone = document.getElementById('messages-discussion');
+      if (!messages?.length) {
+        zone.innerHTML = `
+          <div style="text-align:center; padding:40px 20px; color:var(--texte-3);">
+            <p>Aucun message pour le moment</p>
+            <p style="font-size:12px; margin-top:8px;">Commence la conversation !</p>
+          </div>
+        `;
+        return;
+      }
+
+      zone.innerHTML = messages.map((msg, index) => {
+        const estMoi = msg.auteur === session.pseudo;
+        const classeMoi = estMoi ? 'moi' : '';
+        const pseudo = estMoi ? session.pseudo : msg.auteur;
+        const date = new Date(msg.date);
+        const heure = date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        const statutLu = estMoi && msg.lu ? '<span class="msg-statut-lu">✓✓</span>' : (estMoi ? '<span class="msg-statut-lu" style="opacity:0.5;">✓</span>' : '');
+        const animNouveau = dernierEstNouveau && index === messages.length - 1 ? ' msg-nouveau' : '';
+        return `
+          <div class="msg-message ${classeMoi}${animNouveau}">
+            ${rendreAvatar(pseudo, '', 'width:32px;height:32px;font-size:14px;flex-shrink:0;')}
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                <span style="font-weight:600; font-size:13px; color:var(--texte-1);">${echapper(pseudo)}</span>
+                ${obtenirBadgeRole(pseudo)}
+              </div>
+              <div class="msg-message-contenu">${formaterTexteAvecMentions(msg.texte)}</div>
+              <div class="msg-message-heure">${heure} ${statutLu}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      setTimeout(() => zone.scrollTo({ top: zone.scrollHeight, behavior: 'smooth' }), 100);
+    });
+}
+
+async function envoyerMessage() {
+  if (!session || !conversationActive) return;
+
+  const input = document.getElementById('msg-input');
+  const texte = input.value.trim();
+  if (!texte) return;
+
+  const u = getUtilisateur(conversationActive);
+  const destinataire = u ? u.pseudo : conversationActive;
+
+  try {
+    const reponse = await fetch(`${SERVEUR_URL}/api/messages-prives/envoyer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ expediteur: session.pseudo, destinataire, texte })
+    });
+    if (!reponse.ok) {
+      const err = await reponse.json().catch(() => ({}));
+      alert(err.error || 'Impossible d\'envoyer le message.');
+      return;
+    }
+    input.value = '';
+    await chargerTout();
+    chargerMessages(true);
+    chargerConversations();
+  } catch (e) {
+    alert('Erreur réseau.');
+  }
+}
+
+['in-pseudo','in-mdp'].forEach(id => document.getElementById(id).addEventListener('keydown', e => { if(e.key==='Enter') inscrireUtilisateur(); }));
+
+/* ---------- LIQUID GLASS — interactions ---------- */
+(function initLiquidGlass() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const liquidBg = document.querySelector('.liquid-bg');
+
+  if (!reducedMotion && liquidBg) {
+    let rafId = null;
+    let targetX = 0.5, targetY = 0.5;
+    let currentX = 0.5, currentY = 0.5;
+
+    document.addEventListener('mousemove', (e) => {
+      targetX = e.clientX / window.innerWidth;
+      targetY = e.clientY / window.innerHeight;
+      if (!rafId) rafId = requestAnimationFrame(updateParallax);
+    });
+
+    function updateParallax() {
+      currentX += (targetX - currentX) * 0.06;
+      currentY += (targetY - currentY) * 0.06;
+      const dx = (currentX - 0.5) * 28;
+      const dy = (currentY - 0.5) * 28;
+      liquidBg.style.transform = `translate(${dx}px, ${dy}px) scale(1.02)`;
+      if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001) {
+        rafId = requestAnimationFrame(updateParallax);
+      } else {
+        rafId = null;
+      }
+    }
+  }
+
+  document.querySelectorAll('.card, .stat, .sidebar, .topbar, .modale, .panneau-messagerie, .panneau-notifications').forEach((el) => {
+    el.classList.add('glass-surface');
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      el.style.setProperty('--glass-x', x + '%');
+      el.style.setProperty('--glass-y', y + '%');
+    });
+  });
+})();
+</script>
+<!-- Panneau Messagerie -->
+<div class="panneau-messagerie" id="panneau-messagerie">
+  <div class="msg-entete">
+    <h3>💬 Messages</h3>
+    <button class="btn btn-discret btn-petit" onclick="toggleMessagerie()">✕</button>
+  </div>
+  <div style="padding: 0 16px 12px 16px;">
+    <input
+      type="text"
+      id="recherche-conversations"
+      placeholder="🔍 Rechercher une conversation ou un membre..."
+      style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--liseré); background:rgba(255,255,255,0.06); color:var(--texte-1); font-size:14px;"
+      oninput="filtrerConversations(this.value)"
+      onfocus="filtrerConversations(this.value)"
+    >
+  </div>
+  <div class="msg-liste-conversations" id="liste-conversations">
+    <div style="text-align:center; padding:40px 20px; color:var(--texte-3);">
+      <p>Aucune conversation pour le moment</p>
+      <p style="font-size:12px; margin-top:8px;">Les messages apparaîtront ici</p>
+    </div>
+  </div>
+</div>
+
+<!-- Zone de discussion -->
+<div class="msg-zone-discussion" id="zone-discussion">
+  <div class="msg-discussion-entete">
+    <button class="btn btn-discret btn-petit" onclick="fermerDiscussion()">←</button>
+    <div style="display:flex; align-items:center; gap:10px; flex:1;">
+      <div id="discussion-avatar"></div>
+      <h4 id="discussion-nom"></h4>
+    </div>
+  </div>
+  <div class="msg-messages" id="messages-discussion"></div>
+  <div class="msg-formulaire">
+    <input type="text" id="msg-input" placeholder="Écris ton message... (utilise @ pour mentionner)">
+    <button class="btn btn-plein" onclick="envoyerMessage()">Envoyer</button>
+  </div>
+</div>
+
+
+</body>
+</html>
